@@ -59,7 +59,8 @@
       "category": "Naskah fondasi",
       "description": "Landasan perjalanan seorang Viator: mengamati, menahan kesimpulan yang tergesa, dan membangun kejernihan melalui pemahaman terhadap realitas.",
       "catalog_url": "https://isuryas212.github.io/viator-claritatis/foundation.html",
-      "availability": "Lihat status pada katalog resmi"
+      "availability": "Terbit di KaryaKarsa",
+      "purchase_url": "https://karyakarsa.com/Viatorclaritatis/via-silenti-et-claritatis"
     },
     {
       "id": "arsitektur-realitas",
@@ -67,7 +68,8 @@
       "category": "Naskah fondasi",
       "description": "Eksplorasi mengenai realitas, struktur pemahaman, dan cara manusia membangun pengetahuan.",
       "catalog_url": "https://isuryas212.github.io/viator-claritatis/foundation.html",
-      "availability": "Lihat status pada katalog resmi"
+      "availability": "Terbit di KaryaKarsa",
+      "purchase_url": "https://karyakarsa.com/Viatorclaritatis/arsitektue-realitas"
     },
     {
       "id": "viator-math",
@@ -84,8 +86,8 @@
       "subtitle": "Belajar Hidup Setelah Melihat dan Memahami.",
       "description": "Instrumen untuk membaca kehidupan dengan berangkat dari realitas dan prinsip Viator, bukan dogma atau ramalan.",
       "catalog_url": "https://isuryas212.github.io/viator-claritatis/foundation.html",
-      "purchase_url": "https://karyakarsa.com/viatorclaritatis",
-      "availability": "Profil KaryaKarsa tersedia; periksa kanal untuk ketersediaan karya"
+      "purchase_url": "https://karyakarsa.com/Viatorclaritatis/ars-vivendi-belajar-hidup-setelah-melihat-dan-memahami-1534637",
+      "availability": "Terbit di KaryaKarsa"
     },
     {
       "id": "saranjana-yang-misterius",
