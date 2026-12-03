@@ -31,8 +31,7 @@
     <button class="vc-music-toggle" type="button" aria-label="Putar musik" title="Putar atau jeda musik"><span aria-hidden="true">▶</span></button>
     <div class="vc-music-meta"><strong>SUASANA</strong><span class="vc-music-status" aria-live="polite">Musik pengiring</span></div>
     <select class="vc-music-select" aria-label="Pilih musik">
-      <option value="wanderer">Pengembara</option>
-      <option value="anthem">Viator Anthem</option>
+      ${Object.entries(tracks).map(([key, track]) => `<option value="${key}">${track.label}</option>`).join("")}
     </select>
     <button class="vc-music-volume" type="button" aria-label="Matikan suara" title="Matikan atau nyalakan suara">♫</button>`;
   document.body.appendChild(player);
