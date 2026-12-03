@@ -58,7 +58,7 @@
     if (!language) return;
     if (language === "id") {
       picker.value = "";
-      window.location.assign(window.location.href.replace(/^https?:\\/\\/translate\\.google\\.com\\/translate\\?[^#]*&u=/, ""));
+      const originalPage = new URL(window.location.href).searchParams.get("u");\n      window.location.assign(originalPage || window.location.href);
       return;
     }
     const page = window.location.href;
