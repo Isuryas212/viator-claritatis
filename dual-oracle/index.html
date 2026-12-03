@@ -21,7 +21,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0c0a09;color:var
 .deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 .deck{border:1px solid var(--line);background:#100d0b;border-radius:12px;padding:18px;text-align:left;color:var(--text);cursor:pointer;min-height:142px;transition:.2s}
 .deck:hover,.deck.selected{border-color:var(--gold);background:#21190f;transform:translateY(-2px)}
-.deck .symbol{width:62px;height:88px;border:1px solid var(--gold2);border-radius:7px;color:var(--gold);display:grid;place-items:center;font-size:30px;margin:0 auto 14px;background:repeating-linear-gradient(45deg,#21190f 0,#21190f 5px,#302316 5px,#302316 6px);box-shadow:inset 0 0 0 4px #100d0b,inset 0 0 0 5px var(--gold2),0 5px 12px #0008;position:relative}.deck .symbol:after{content:"✧";position:absolute;font-size:12px;bottom:5px;right:7px;color:#c7a66a;opacity:.8}.deck[data-deck="iching"] .symbol{background:repeating-linear-gradient(135deg,#201a14 0,#201a14 5px,#30251a 5px,#30251a 6px)}.deck strong,.deck small{text-align:center}.deck{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.deck strong{display:block;font:17px Arial,sans-serif;letter-spacing:1px}.deck small{color:var(--muted);display:block;margin-top:7px}
+.deck .symbol{width:78px;height:104px;border:1px solid var(--gold2);border-radius:7px;display:block;overflow:hidden;margin:0 auto 14px;background:#100d0b;box-shadow:0 5px 12px #0008;position:relative}.deck .symbol img{display:block;width:100%;height:100%;object-fit:cover}.deck .symbol:after{content:none}.deck strong,.deck small{text-align:center}.deck{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.deck strong{display:block;font:17px Arial,sans-serif;letter-spacing:1px}.deck small{color:var(--muted);display:block;margin-top:7px}
 .action{display:block;width:100%;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#17110a;padding:14px 18px;font:bold 13px Arial,sans-serif;letter-spacing:1.5px;cursor:pointer;margin-top:18px}
 .action.secondary{background:transparent;color:var(--gold);margin-top:10px}.action:disabled{opacity:.4;cursor:not-allowed}
 .note{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:12px 0 0}
@@ -43,8 +43,8 @@ footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing
 <p class="note">Tidak perlu pertanyaan yang sempurna. Rumuskan hal yang benar-benar ingin kamu pahami.</p>
 <label style="margin-top:24px">Pilih dek yang ingin digunakan</label>
 <div class="deck-grid">
-<button class="deck" type="button" data-deck="tarot"><span class="symbol">✧</span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
-<button class="deck" type="button" data-deck="iching"><span class="symbol">☰</span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
+<button class="deck" type="button" data-deck="tarot"><span class="symbol"><img src="../assets/Tarot/tarot-cardback-star-glow-refined.gif" alt="Cardback Tarot"></span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
+<button class="deck" type="button" data-deck="iching"><span class="symbol"><img src="../assets/IChing/cardback_iching.gif" alt="Cardback I Ching"></span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
 </div>
 <button class="action" id="draw" disabled>KOCOK & AMBIL SATU KARTU</button>
 <p class="note">Pengambilan dilakukan secara acak. Kedua dek tidak dicampur dan tidak saling menentukan.</p>
