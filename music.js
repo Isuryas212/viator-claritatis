@@ -1,14 +1,18 @@
 /* Viator Claritatis ambient music player.
    Browsers may block sound autoplay until the visitor presses Play once. */
 (() => {
-  const isIChing = location.pathname.includes("/iching/");
-  const base = isIChing ? "../assets/music/" : "assets/music/";
+  const path = location.pathname.toLowerCase();
+  // Dual Oracle is intentionally a quiet, distraction-free instrument.
+  if (path.includes("/dual-oracle/")) return;
+
+  const scriptUrl = document.currentScript ? document.currentScript.src : location.href;
+  const siteRoot = new URL(".", scriptUrl);
+  const base = new URL("assets/music/", siteRoot).href;
   const tracks = {
     wanderer: { label: "Pengembara", file: "Pengembara-1.mp3" },
     anthem: { label: "Viator Anthem", file: "viator-anthem.mp3" }
   };
-  const path = location.pathname.toLowerCase();
-  const defaultTrack = path.endsWith("/book.html") || path.endsWith("/relations.html") || isIChing ? "wanderer" : "anthem";
+  const defaultTrack = path.endsWith("/book.html") || path.endsWith("/relations.html") || path.includes("/iching/") ? "wanderer" : "anthem";
   const savedTrack = localStorage.getItem("vc-music-track");
   let currentTrack = tracks[savedTrack] ? savedTrack : defaultTrack;
   let enabled = localStorage.getItem("vc-music-enabled") === "yes";
@@ -23,8 +27,7 @@
       <option value="wanderer">Pengembara</option>
       <option value="anthem">Viator Anthem</option>
     </select>
-    <button class="vc-music-volume" type="button" aria-label="Matikan suara" title="Matikan atau nyalakan suara">♫</button>
-  `;
+    <button class="vc-music-volume" type="button" aria-label="Matikan suara" title="Matikan atau nyalakan suara">♫</button>`;
   document.body.appendChild(player);
 
   const audio = document.createElement("audio");
