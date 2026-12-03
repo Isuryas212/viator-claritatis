@@ -1,8 +1,6 @@
 /* Language access for Viator Claritatis.
    Adds a language picker to every regular page; Oracle pages are intentionally excluded. */
 (() => {
-  const path = window.location.pathname.toLowerCase();
-  if (path.includes("/dual-oracle/")) return;
 
   if (!document.getElementById("vc-language-tools-style")) {
     const style = document.createElement("style");
