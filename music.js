@@ -14,7 +14,10 @@
   const base = new URL("assets/music/", siteRoot).href;
   const tracks = {
     wanderer: { label: "Pengembara", file: "Pengembara-1.mp3" },
-    anthem: { label: "Viator Anthem", file: "viator-anthem.mp3" }
+    anthem: { label: "Viator Anthem", file: "viator-anthem.mp3" },
+    sanctum: { label: "Sanctum Claritatis", file: "SANCTUM CLARITATIS_(Anthem Viator Claritatis).mp3" },
+    veiltarot: { label: "Veil Tarot", file: "veiltarot.mp3" },
+    viasilentii: { label: "Via Silenti et Claritatis", file: "viasilentii.mp3" }
   };
   const defaultTrack = path.endsWith("/book.html") || path.endsWith("/relations.html") || path.includes("/iching/") ? "wanderer" : "anthem";
   const savedTrack = localStorage.getItem("vc-music-track");
