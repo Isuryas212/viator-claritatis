@@ -1,5 +1,5 @@
 /* Language access for Viator Claritatis.
-   Adds a language picker to every regular page; Oracle pages are intentionally excluded. */
+   Adds a language picker to every regular page; Adds a language picker to every page, including Oracle pages. */
 (() => {
 
   if (!document.getElementById("vc-language-tools-style")) {
@@ -56,7 +56,8 @@
     if (!language) return;
     if (language === "id") {
       picker.value = "";
-      const originalPage = new URL(window.location.href).searchParams.get("u");\n      window.location.assign(originalPage || window.location.href);
+      const originalPage = new URL(window.location.href).searchParams.get("u");
+      window.location.assign(originalPage || window.location.href);
       return;
     }
     const page = window.location.href;
