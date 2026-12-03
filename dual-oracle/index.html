@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0908">
+<meta name="description" content="Satu meja, dua dek, satu pertanyaan. Instrumen refleksi Tarot dan I Ching dari Viator Claritatis.">
+<title>DUAL ORACLE — Tarot & I Ching | Viator Claritatis</title>
+<style>
+:root{--bg:#0b0908;--panel:#17120f;--panel2:#211a15;--gold:#d7b56f;--gold2:#8f7547;--text:#f0e9df;--muted:#b9ada0;--line:#403326}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302316 0%,var(--bg) 55%);color:var(--text);font:16px/1.65 Georgia,serif;min-height:100vh}
+a{color:var(--gold)}.wrap{width:min(920px,92%);margin:auto;padding:26px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;font:12px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
+.top a{text-decoration:none}.brand{font-weight:bold}.back{color:var(--muted);letter-spacing:1px}
+.hero{text-align:center;padding:48px 10px 28px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,60px);font-weight:normal;line-height:1.1;margin:12px 0;color:var(--gold)}.subtitle{color:var(--muted);max-width:590px;margin:0 auto}
+.principle{display:inline-block;border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2);padding:9px 18px;margin-top:24px;font:12px Arial,sans-serif;letter-spacing:2px}
+.panel{background:linear-gradient(145deg,#1b1511,#100d0b);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);margin:20px 0;box-shadow:0 14px 40px #0005}
+label{display:block;color:var(--gold);font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+textarea{width:100%;min-height:92px;resize:vertical;background:#0c0a09;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:14px;font:16px/1.5 Georgia,serif;outline:none}textarea:focus{border-color:var(--gold2)}
+.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.deck{border:1px solid var(--line);background:#100d0b;border-radius:12px;padding:18px;text-align:left;color:var(--text);cursor:pointer;min-height:142px;transition:.2s}
+.deck:hover,.deck.selected{border-color:var(--gold);background:#21190f;transform:translateY(-2px)}
+.deck .symbol{font-size:28px;color:var(--gold);display:block;margin-bottom:8px}.deck strong{display:block;font:17px Arial,sans-serif;letter-spacing:1px}.deck small{color:var(--muted);display:block;margin-top:7px}
+.action{display:block;width:100%;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#17110a;padding:14px 18px;font:bold 13px Arial,sans-serif;letter-spacing:1.5px;cursor:pointer;margin-top:18px}
+.action.secondary{background:transparent;color:var(--gold);margin-top:10px}.action:disabled{opacity:.4;cursor:not-allowed}
+.note{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:12px 0 0}
+.result{display:none;text-align:center}.result.show{display:block}.card{max-width:390px;margin:18px auto 24px;border:1px solid var(--gold2);border-radius:15px;background:linear-gradient(155deg,#281f14,#100d0b);padding:25px 22px;box-shadow:0 18px 45px #0008}
+.card .number{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.card .glyph{font-size:52px;color:var(--gold);line-height:1.3;margin:10px}.card h2{font-size:27px;font-weight:normal;margin:5px 0 12px}.card .meaning{color:#e3d7c7;font-size:16px}
+.reading{text-align:left;max-width:700px;margin:auto}.reading h3{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:1.5px;margin:22px 0 6px;text-transform:uppercase}.reading p{margin:0;color:#e4dacf}
+.question-repeat{font-style:italic;color:var(--muted);border-left:2px solid var(--gold2);padding-left:14px}
+footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing:1px;padding-top:28px}
+@media(max-width:560px){.deck-grid{grid-template-columns:1fr}.hero{padding-top:35px}.deck{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">VIATOR CLARITATIS</a><a class="back" href="../">KEMBALI KE BERANDA ↗</a></header>
+<section class="hero"><p class="eyebrow">Instrumen refleksi · Viator Claritatis</p><h1>DUAL ORACLE</h1><p class="subtitle">Dua tradisi pembacaan, dua dek yang berdiri sendiri. Pilih satu, ajukan pertanyaan, lalu buka satu kartu.</p><div class="principle">SATU MEJA · DUA DEK · SATU PERTANYAAN</div></section>
+<section class="panel" id="setup">
+<label for="question">Pertanyaan yang ingin kamu telaah</label>
+<textarea id="question" placeholder="Tuliskan pertanyaanmu dengan jelas..."></textarea>
+<p class="note">Tidak perlu pertanyaan yang sempurna. Rumuskan hal yang benar-benar ingin kamu pahami.</p>
+<label style="margin-top:24px">Pilih dek yang ingin digunakan</label>
+<div class="deck-grid">
+<button class="deck" type="button" data-deck="tarot"><span class="symbol">✧</span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
+<button class="deck" type="button" data-deck="iching"><span class="symbol">☰</span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
+</div>
+<button class="action" id="draw" disabled>KOCOk & AMBIL SATU KARTU</button>
+<p class="note">Pengambilan dilakukan secara acak. Kedua dek tidak dicampur dan tidak saling menentukan.</p>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<p class="eyebrow" id="deck-label">KARTU TERPILIH</p>
+<p class="question-repeat" id="question-shown"></p>
+<div class="card"><div class="number" id="card-number"></div><div class="glyph" id="card-glyph"></div><h2 id="card-title"></h2><p class="meaning" id="card-meaning"></p></div>
+<div class="reading" id="reading"></div>
+<button class="action secondary" id="again">AMBIL KARTU TAMBAHAN</button>
+<button class="action secondary" id="reset">KEMBALI KE PILIHAN DEK</button>
+<p class="note">Bacaan ini adalah bahan refleksi, bukan kepastian tentang masa depan atau pengganti keputusan pribadi.</p>
+</section>
+<footer>© 2026 · VIATOR CLARITATIS · IKUTI PERKEMBANGAN TANPA KEHILANGAN DIRI</footer>
+</div>
+<script src="../iching/data.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let selected="",lastCard=null;
+const tarot=[
+["The Fool","Awal baru, keterbukaan, keberanian mencoba. Periksa kesiapan sebelum melangkah."],
+["The Magician","Kemampuan dan sumber daya tersedia. Pertanyaannya: bagaimana menggunakannya secara terarah?"],
+["The High Priestess","Ada hal yang belum terlihat. Beri ruang untuk mengamati sebelum menyimpulkan."],
+["The Empress","Pertumbuhan, pemeliharaan, dan daya cipta. Perhatikan apa yang membutuhkan perhatian."],
+["The Emperor","Struktur, tanggung jawab, dan batas. Apakah kendali yang dibangun masih proporsional?"],
+["The Hierophant","Nilai, tradisi, dan pengetahuan bersama. Tinjau ajaran mana yang benar-benar relevan."],
+["The Lovers","Pilihan yang menyangkut nilai dan hubungan. Kejelasan komitmen menjadi penting."],
+["The Chariot","Arah dan kemauan. Satukan dorongan yang berbeda agar langkah tidak tercerai."],
+["Strength","Keteguhan yang tidak harus keras. Kelola dorongan dengan kesadaran."],
+["The Hermit","Jeda dan pemeriksaan batin. Cari pemahaman sebelum mencari pengakuan."],
+["Wheel of Fortune","Perubahan keadaan dan faktor di luar kendali. Kenali bagian yang bisa dan tidak bisa diatur."],
+["Justice","Keseimbangan, bukti, dan konsekuensi. Nilai keadaan dengan ukuran yang adil."],
+["The Hanged Man","Sudut pandang perlu diubah. Menunda tindakan dapat membuka pemahaman baru."],
+["Death","Akhir suatu fase dan ruang bagi perubahan. Lepaskan bentuk yang sudah tidak bekerja."],
+["Temperance","Penyesuaian dan perpaduan yang terukur. Hindari tindakan yang berlebihan."],
+["The Devil","Keterikatan, ketergantungan, atau pola yang membatasi. Periksa apa yang menguasai pilihan."],
+["The Tower","Struktur rapuh dapat terguncang. Hadapi fakta dan bangun ulang dari dasar yang kuat."],
+["The Star","Pemulihan, orientasi, dan harapan realistis. Rawat langkah kecil yang dapat dilakukan."],
+["The Moon","Ketidakpastian dan persepsi yang kabur. Bedakan fakta, dugaan, dan ketakutan."],
+["The Sun","Kejelasan, vitalitas, dan keterbukaan. Gunakan momentum tanpa mengabaikan batas."],
+["Judgement","Evaluasi dan panggilan untuk bertanggung jawab. Apa yang perlu diakui dan diperbaiki?"],
+["The World","Penyelesaian dan integrasi pengalaman. Kenali hasil, lalu tentukan tahap berikutnya."],
+["Ace of Wands","Percikan gagasan dan energi awal. Uji apakah dorongan ini memiliki arah yang nyata."],
+["Two of Wands","Perencanaan dan cakrawala pilihan. Bandingkan kemungkinan sebelum menentukan jalur."],
+["Three of Wands","Perluasan dan hasil dari langkah awal. Tinjau perkembangan tanpa terburu-buru."],
+["Four of Wands","Stabilitas dan pencapaian bersama. Hargai fondasi yang telah terbentuk."],
+["Five of Wands","Gesekan dan perbedaan kepentingan. Tentukan konflik mana yang produktif."],
+["Six of Wands","Pengakuan dan kemajuan. Pastikan apresiasi tidak menggantikan evaluasi."],
+["Seven of Wands","Mempertahankan posisi dan batas. Pilih hal yang memang layak diperjuangkan."],
+["Eight of Wands","Pergerakan cepat dan komunikasi. Pastikan kecepatan tidak mengurangi ketelitian."],
+["Nine of Wands","Daya tahan setelah tekanan. Jaga batas agar ketekunan tidak berubah menjadi kelelahan."],
+["Ten of Wands","Beban dan tanggung jawab berlebih. Tinjau apa yang dapat dibagi atau dilepaskan."],
+["Page of Wands","Rasa ingin tahu dan eksplorasi. Mulai dengan percobaan yang terukur."],
+["Knight of Wands","Dorongan bertindak dan keberanian. Kendalikan impuls agar arah tetap jelas."],
+["Queen of Wands","Kepercayaan diri dan daya pengaruh. Gunakan keyakinan tanpa menutup masukan."],
+["King of Wands","Visi dan kepemimpinan. Terjemahkan gagasan menjadi tindakan yang bertanggung jawab."],
+["Ace of Cups","Awal emosional dan keterbukaan. Kenali kebutuhan perasaan dengan jujur."],
+["Two of Cups","Pertemuan dan timbal balik. Periksa kesetaraan serta kejelasan harapan."],
+["Three of Cups","Dukungan sosial dan kebersamaan. Rawat hubungan yang memberi ruang bertumbuh."],
+["Four of Cups","Ketidakpuasan atau kejenuhan. Perhatikan peluang yang terlewat karena terlalu terpaku."],
+["Five of Cups","Kehilangan dan kekecewaan. Akui yang hilang tanpa mengabaikan yang masih tersedia."],
+["Six of Cups","Ingatan dan pengaruh masa lalu. Ambil pelajaran tanpa harus kembali ke pola lama."],
+["Seven of Cups","Banyak pilihan dan bayangan. Pisahkan kemungkinan nyata dari angan-angan."],
+["Eight of Cups","Meninggalkan sesuatu yang tak lagi bermakna. Pastikan alasan pergi dipahami."],
+["Nine of Cups","Kepuasan dan pemenuhan keinginan. Tinjau apakah hasil sesuai kebutuhan yang sebenarnya."],
+["Ten of Cups","Keharmonisan dan rasa memiliki. Bangun kebahagiaan melalui hubungan yang nyata."],
+["Page of Cups","Kepekaan dan pesan emosional. Dengarkan perasaan, lalu periksa maknanya."],
+["Knight of Cups","Pendekatan melalui perasaan dan idealisme. Jaga agar harapan tetap berpijak."],
+["Queen of Cups","Empati dan pemahaman emosional. Berikan perhatian tanpa kehilangan batas diri."],
+["King of Cups","Kematangan emosi dan ketenangan. Respons dengan sadar, bukan reaktif."],
+["Ace of Swords","Kejernihan dan awal pemahaman. Rumuskan masalah dengan tepat."],
+["Two of Swords","Kebuntuan dan penundaan pilihan. Informasi apa yang masih dibutuhkan?" ],
+["Three of Swords","Luka, kekecewaan, atau kebenaran yang menyakitkan. Hadapi tanpa menyangkal."],
+["Four of Swords","Istirahat dan pemulihan pikiran. Jeda dapat menjadi bagian dari penyelesaian."],
+["Five of Swords","Konflik dan kemenangan yang merugikan. Tinjau biaya dari keinginan untuk menang."],
+["Six of Swords","Peralihan menuju keadaan yang lebih tenang. Bawa pelajaran, bukan beban lama."],
+["Seven of Swords","Strategi dan hal yang disembunyikan. Periksa kejujuran serta konsekuensi tindakan."],
+["Eight of Swords","Rasa terkungkung oleh pikiran atau keadaan. Identifikasi batas yang nyata dan yang diasumsikan."],
+["Nine of Swords","Kecemasan dan pikiran berulang. Bedakan kekhawatiran dari bukti yang tersedia."],
+["Ten of Swords","Titik akhir dari tekanan. Terima kenyataan dan hentikan pola yang melukai."],
+["Page of Swords","Pengamatan dan pertanyaan kritis. Cari informasi sebelum membentuk kesimpulan."],
+["Knight of Swords","Tindakan cepat dan ketegasan. Pastikan kecepatan disertai pertimbangan."],
+["Queen of Swords","Kejelasan, batas, dan penilaian objektif. Katakan yang perlu tanpa mengaburkan fakta."],
+["King of Swords","Nalar, prinsip, dan keputusan. Gunakan ukuran yang konsisten dan dapat dipertanggungjawabkan."],
+["Ace of Pentacles","Peluang konkret dan fondasi baru. Periksa sumber daya serta kelayakannya."],
+["Two of Pentacles","Pengelolaan prioritas dan keseimbangan. Atur kapasitas, jangan hanya menambah beban."],
+["Three of Pentacles","Kerja sama dan keterampilan. Hasil tumbuh melalui kontribusi yang jelas."],
+["Four of Pentacles","Keamanan dan kecenderungan mempertahankan. Bedakan kehati-hatian dari ketakutan kehilangan."],
+["Five of Pentacles","Kekurangan dan rasa terasing. Kenali bantuan serta sumber daya yang masih dapat dijangkau."],
+["Six of Pentacles","Memberi, menerima, dan pertukaran. Perhatikan keseimbangan kuasa dan kewajiban."],
+["Seven of Pentacles","Evaluasi hasil dan kesabaran. Tinjau apakah usaha masih sejalan dengan tujuan."],
+["Eight of Pentacles","Latihan dan penguasaan keterampilan. Kemajuan datang melalui pekerjaan yang konsisten."],
+["Nine of Pentacles","Kemandirian dan hasil kerja. Nikmati capaian sambil menjaga fondasinya."],
+["Ten of Pentacles","Warisan, kestabilan, dan keberlanjutan. Pertimbangkan dampak jangka panjang."],
+["Page of Pentacles","Belajar dan peluang praktis. Ubah minat menjadi langkah yang dapat diuji."],
+["Knight of Pentacles","Ketekunan dan tanggung jawab. Bergerak stabil tanpa kehilangan keluwesan."],
+["Queen of Pentacles","Perawatan, kecukupan, dan pengelolaan. Rawat kebutuhan nyata secara bijak."],
+["King of Pentacles","Kemapanan dan pengelolaan sumber daya. Ukur keberhasilan dari keberlanjutan, bukan tampilan."]
+];
+function chooseDeck(name){selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
+document.querySelectorAll(".deck").forEach(b=>b.addEventListener("click",()=>chooseDeck(b.dataset.deck)));
+function randomItem(list){return list[Math.floor(Math.random()*list.length)]}
+function draw(){
+ const question=$("question").value.trim();if(!question){$("question").focus();return}
+ let card;
+ if(selected==="tarot"){const c=randomItem(tarot);card={deck:"TAROT",number:"KARTU TAROT",glyph:"✧",title:c[0],meaning:c[1],focus:"Bacaan Tarot",reading:c[1],prompt:"Bagian mana dari makna ini yang paling berkaitan dengan pertanyaanmu? Bukti atau pengalaman apa yang mendukungnya?"}}
+ else{
+  const data=window.VIATOR_ICHING_DATA;
+  if(!data||!data.hexagrams){alert("Data I Ching belum dapat dimuat. Coba muat ulang halaman.");return}
+  const h=randomItem(data.hexagrams),v=data.viatorInterpretations&&data.viatorInterpretations[h.number];
+  card={deck:"I CHING",number:"HEKSAGRAM "+String(h.number).padStart(2,"0"),glyph:h.symbol||"☯",title:(h.pinyin||"")+ " · "+(h.hanzi||""),meaning:h.gloss||"Pola keadaan dan perubahan.",focus:v&&v.title?v.title:"Pembacaan keadaan",reading:v&&v.reading?v.reading:"Amati pola yang sedang terbentuk. Periksa faktor yang menopang keadaan dan faktor yang menghambat perubahan.",risk:v&&v.risk?v.risk:"Hindari menyimpulkan terlalu cepat dari satu tanda.",practice:v&&v.practice?v.practice:"Tentukan satu hal konkret yang dapat diamati atau dilakukan.",prompt:v&&v.questions&&v.questions[0]?v.questions[0]:"Apa yang sedang berubah, dan bagian mana yang dapat kamu pengaruhi?"};
+ }
+ lastCard=card;
+ $("deck-label").textContent=card.deck+" · KARTU TERPILIH";
+ $("question-shown").textContent="“"+question+"”";
+ $("card-number").textContent=card.number;
+ $("card-glyph").textContent=card.glyph;
+ $("card-title").textContent=card.title;
+ $("card-meaning").textContent=card.meaning;
+ let content='<h3>'+card.focus+'</h3><p>'+card.reading+'</p>';
+ if(card.risk)content+='<h3>Hal yang perlu diperiksa</h3><p>'+card.risk+'</p>';
+ if(card.practice)content+='<h3>Arah telaah</h3><p>'+card.practice+'</p>';
+ content+='<h3>Pertanyaan lanjutan</h3><p>'+card.prompt+'</p>';
+ content+='<h3>Catatan untuk diri sendiri</h3><p>Tuliskan satu fakta, satu kemungkinan, dan satu langkah kecil yang masuk akal dari keadaan ini.</p>';
+ $("reading").innerHTML=content;
+ $("setup").style.display="none";$("result").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("draw").addEventListener("click",draw);
+$("again").addEventListener("click",()=>{$("result").classList.remove("show");$("setup").style.display="block";$("draw").textContent="KOCOk & AMBIL SATU KARTU";window.scrollTo({top:0,behavior:"smooth"})});
+$("reset").addEventListener("click",()=>{$("result").classList.remove("show");$("setup").style.display="block";selected="";document.querySelectorAll(".deck").forEach(b=>b.classList.remove("selected"));$("draw").disabled=true;window.scrollTo({top:0,behavior:"smooth"})});
+})();
+</script>
+</body></html>
