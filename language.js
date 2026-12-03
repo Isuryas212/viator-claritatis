@@ -4,6 +4,13 @@
   const path = window.location.pathname.toLowerCase();
   if (path.includes("/dual-oracle/")) return;
 
+  if (!document.getElementById("vc-language-tools-style")) {
+    const style = document.createElement("style");
+    style.id = "vc-language-tools-style";
+    style.textContent = ".language-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 10px;padding:10px 16px;background:rgba(18,14,10,.96);border-bottom:1px solid rgba(121,100,66,.42);color:#c4b9ad;font:12px Arial,sans-serif;position:relative;z-index:20}.language-tools label{color:#d7b56f;font-weight:700}.language-tools select{max-width:100%;min-width:190px;padding:7px 30px 7px 10px;background:#100d0b;border:1px solid #796442;color:#f0e9df;font:inherit}.language-tools span{font-size:11px;opacity:.75}";
+    document.head.appendChild(style);
+  }
+
   let picker = document.querySelector("[data-language-picker]");
   if (!picker) {
     const tools = document.createElement("div");
