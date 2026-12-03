@@ -46,7 +46,7 @@ footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing
 <button class="deck" type="button" data-deck="tarot"><span class="symbol">✧</span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
 <button class="deck" type="button" data-deck="iching"><span class="symbol">☰</span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
 </div>
-<button class="action" id="draw" disabled>KOCOk & AMBIL SATU KARTU</button>
+<button class="action" id="draw" disabled>KOCOK & AMBIL SATU KARTU</button>
 <p class="note">Pengambilan dilakukan secara acak. Kedua dek tidak dicampur dan tidak saling menentukan.</p>
 </section>
 <section class="panel result" id="result" aria-live="polite">
@@ -175,7 +175,7 @@ function draw(){
  $("setup").style.display="none";$("result").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
 }
 $("draw").addEventListener("click",draw);
-$("again").addEventListener("click",()=>{$("result").classList.remove("show");$("setup").style.display="block";$("draw").textContent="KOCOk & AMBIL SATU KARTU";window.scrollTo({top:0,behavior:"smooth"})});
+$("again").addEventListener("click",()=>{$("result").classList.remove("show");$("setup").style.display="block";$("draw").textContent="KOCOK & AMBIL SATU KARTU";window.scrollTo({top:0,behavior:"smooth"})});
 $("reset").addEventListener("click",()=>{$("result").classList.remove("show");$("setup").style.display="block";selected="";document.querySelectorAll(".deck").forEach(b=>b.classList.remove("selected"));$("draw").disabled=true;window.scrollTo({top:0,behavior:"smooth"})});
 })();
 </script>
