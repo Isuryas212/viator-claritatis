@@ -2,9 +2,6 @@
    Browsers may block sound autoplay until the visitor presses Play once. */
 (() => {
   const path = location.pathname.toLowerCase();
-  // Dual Oracle is intentionally a quiet, distraction-free instrument.
-  if (path.includes("/dual-oracle/")) return;
-
   const scriptUrl = document.currentScript ? document.currentScript.src : location.href;
   const siteRoot = new URL(".", scriptUrl);
   const base = new URL("assets/music/", siteRoot).href;
