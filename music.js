@@ -2,6 +2,13 @@
    Browsers may block sound autoplay until the visitor presses Play once. */
 (() => {
   const path = location.pathname.toLowerCase();
+  if (!document.getElementById("vc-music-player-style")) {
+    const style = document.createElement("style");
+    style.id = "vc-music-player-style";
+    style.textContent = `.vc-music-player{position:fixed;right:14px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 28px);padding:9px 11px;border:1px solid #796442;border-radius:12px;background:rgba(18,14,10,.97);color:#f0e9df;box-shadow:0 5px 24px #0009;font:12px Arial,sans-serif}.vc-music-player button{min-width:34px;min-height:34px;border:1px solid #796442;border-radius:8px;background:#302416;color:#d7b56f;font-size:16px}.vc-music-meta{display:flex;flex-direction:column;gap:3px;min-width:74px}.vc-music-meta strong{font-size:10px;letter-spacing:1.5px;color:#d7b56f}.vc-music-status{font-size:10px;color:#d8cfc3}.vc-music-select{max-width:112px;padding:7px 4px;border:1px solid #796442;border-radius:7px;background:#100d0b;color:#f0e9df;font-size:11px}`;
+    document.head.appendChild(style);
+  }
+
   const scriptUrl = document.currentScript ? document.currentScript.src : location.href;
   const siteRoot = new URL(".", scriptUrl);
   const base = new URL("assets/music/", siteRoot).href;
