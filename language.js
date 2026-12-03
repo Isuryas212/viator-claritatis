@@ -1,13 +1,57 @@
 /* Language access for Viator Claritatis.
-   Uses Google's website translation route; translations are machine-generated. */
+   Adds a language picker to every regular page; Oracle pages are intentionally excluded. */
 (() => {
-  const picker = document.querySelector("[data-language-picker]");
-  if (!picker) return;
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes("/dual-oracle/")) return;
+
+  let picker = document.querySelector("[data-language-picker]");
+  if (!picker) {
+    const tools = document.createElement("div");
+    tools.className = "language-tools";
+    tools.setAttribute("aria-label", "Language options");
+    tools.innerHTML = `
+      <label for="site-language">Bahasa / Language</label>
+      <select id="site-language" data-language-picker aria-label="Pilih bahasa terjemahan">
+        <option value="">Pilih bahasa…</option>
+        <option value="id">Bahasa Indonesia — asli</option>
+        <option value="en">English</option>
+        <option value="zh-CN">中文（简体）</option>
+        <option value="zh-TW">中文（繁體）</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="ru">Русский</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="tr">Türkçe</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="bn">বাংলা</option>
+        <option value="ur">اردو</option>
+        <option value="tl">Filipino</option>
+      </select>
+      <span>Terjemahan otomatis oleh Google</span>`;
+    const anchor = document.querySelector("header, nav");
+    if (anchor && anchor.parentNode === document.body) {
+      anchor.insertAdjacentElement("afterend", tools);
+    } else {
+      document.body.insertBefore(tools, document.body.firstChild);
+    }
+    picker = tools.querySelector("[data-language-picker]");
+  }
+
   picker.addEventListener("change", () => {
     const language = picker.value;
     if (!language) return;
     if (language === "id") {
       picker.value = "";
+      window.location.assign(window.location.href.replace(/^https?:\\/\\/translate\\.google\\.com\\/translate\\?[^#]*&u=/, ""));
       return;
     }
     const page = window.location.href;
