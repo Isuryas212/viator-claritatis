@@ -146,7 +146,7 @@ const tarot=[
 ["Queen of Pentacles","Perawatan, kecukupan, dan pengelolaan. Rawat kebutuhan nyata secara bijak."],
 ["King of Pentacles","Kemapanan dan pengelolaan sumber daya. Ukur keberhasilan dari keberlanjutan, bukan tampilan."]
 ];
-function chooseDeck(name){selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
+function chooseDeck(name){if(name==="iching"){window.location.href="../iching/deck.html";return}selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
 document.querySelectorAll(".deck").forEach(b=>b.addEventListener("click",()=>chooseDeck(b.dataset.deck)));
 function randomItem(list){return list[Math.floor(Math.random()*list.length)]}
 function draw(){
