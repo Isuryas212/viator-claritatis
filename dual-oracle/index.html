@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#0b0908;--panel:#17120f;--panel2:#211a15;--gold:#d7b56f;--gold2:#8f7547;--text:#f0e9df;--muted:#b9ada0;--line:#403326}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302316 0%,var(--bg) 55%);color:var(--text);font:16px/1.65 Georgia,serif;min-height:100vh}
-a{color:var(--gold)}.wrap{width:min(920px,92%);margin:auto;padding:26px 0 60px}
+a{color:var(--gold)}a.deck{text-decoration:none}.wrap{width:min(920px,92%);margin:auto;padding:26px 0 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;font:12px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
 .top a{text-decoration:none}.brand{font-weight:bold}.back{color:var(--muted);letter-spacing:1px}
 .hero{text-align:center;padding:48px 10px 28px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
@@ -44,7 +44,7 @@ footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing
 <label style="margin-top:24px">Pilih dek yang ingin digunakan</label>
 <div class="deck-grid">
 <button class="deck" type="button" data-deck="tarot"><span class="symbol"><img src="../assets/Tarot/tarot-cardback-star-glow-refined.gif" alt="Cardback Tarot"></span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
-<button class="deck" type="button" data-deck="iching"><span class="symbol"><img src="../assets/IChing/cardback_iching.gif" alt="Cardback I Ching"></span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
+<a class="deck" href="../iching/deck.html"><span class="symbol"><img src="../assets/IChing/cardback_iching.gif" alt="Cardback I Ching"></span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></a>
 </div>
 <button class="action" id="draw" disabled>KOCOK & AMBIL SATU KARTU</button>
 <p class="note">Pengambilan dilakukan secara acak. Kedua dek tidak dicampur dan tidak saling menentukan.</p>
