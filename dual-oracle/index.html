@@ -26,7 +26,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0c0a09;color:var
 .action.secondary{background:transparent;color:var(--gold);margin-top:10px}.action:disabled{opacity:.4;cursor:not-allowed}
 .note{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:12px 0 0}
 .result{display:none;text-align:center}.result.show{display:block}.card{max-width:390px;margin:18px auto 24px;border:1px solid var(--gold2);border-radius:15px;background:linear-gradient(155deg,#281f14,#100d0b);padding:25px 22px;box-shadow:0 18px 45px #0008}
-.card .number{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.card .glyph{font-size:52px;color:var(--gold);line-height:1.3;margin:10px}.card h2{font-size:27px;font-weight:normal;margin:5px 0 12px}.card .meaning{color:#e3d7c7;font-size:16px}
+.card .number{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.card-image{display:block;width:min(100%,320px);max-height:440px;object-fit:contain;margin:14px auto 18px;border-radius:8px}.card-image[hidden]{display:none}.card .glyph{font-size:52px;color:var(--gold);line-height:1.3;margin:10px}.card h2{font-size:27px;font-weight:normal;margin:5px 0 12px}.card .meaning{color:#e3d7c7;font-size:16px}
 .reading{text-align:left;max-width:700px;margin:auto}.reading h3{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:1.5px;margin:22px 0 6px;text-transform:uppercase}.reading p{margin:0;color:#e4dacf}
 .question-repeat{font-style:italic;color:var(--muted);border-left:2px solid var(--gold2);padding-left:14px}
 footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing:1px;padding-top:28px}
@@ -44,7 +44,7 @@ footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing
 <label style="margin-top:24px">Pilih dek yang ingin digunakan</label>
 <div class="deck-grid">
 <button class="deck" type="button" data-deck="tarot"><span class="symbol"><img src="../assets/Tarot/tarot-cardback-star-glow-refined.gif" alt="Cardback Tarot"></span><strong>TAROT</strong><small>78 kartu · simbol, pengalaman, pilihan, dan dinamika manusia.</small></button>
-<a class="deck" href="../iching/deck.html"><span class="symbol"><img src="../assets/IChing/cardback_iching.gif" alt="Cardback I Ching"></span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></a>
+<button class="deck" type="button" data-deck="iching"><span class="symbol"><img src="../assets/IChing/cardback_iching.gif" alt="Cardback I Ching"></span><strong>I CHING</strong><small>64 heksagram · keadaan, pola, dan perubahan.</small></button>
 </div>
 <button class="action" id="draw" disabled>KOCOK & AMBIL SATU KARTU</button>
 <p class="note">Pengambilan dilakukan secara acak. Kedua dek tidak dicampur dan tidak saling menentukan.</p>
@@ -52,7 +52,7 @@ footer{text-align:center;color:#807568;font:11px Arial,sans-serif;letter-spacing
 <section class="panel result" id="result" aria-live="polite">
 <p class="eyebrow" id="deck-label">KARTU TERPILIH</p>
 <p class="question-repeat" id="question-shown"></p>
-<div class="card"><div class="number" id="card-number"></div><div class="glyph" id="card-glyph"></div><h2 id="card-title"></h2><p class="meaning" id="card-meaning"></p></div>
+<div class="card"><div class="number" id="card-number"></div><img class="card-image" id="card-image" alt="Ilustrasi kartu I Ching" hidden><div class="glyph" id="card-glyph"></div><h2 id="card-title"></h2><p class="meaning" id="card-meaning"></p></div>
 <div class="reading" id="reading"></div>
 <button class="action secondary" id="again">AMBIL KARTU TAMBAHAN</button>
 <button class="action secondary" id="reset">KEMBALI KE PILIHAN DEK</button>
@@ -146,7 +146,7 @@ const tarot=[
 ["Queen of Pentacles","Perawatan, kecukupan, dan pengelolaan. Rawat kebutuhan nyata secara bijak."],
 ["King of Pentacles","Kemapanan dan pengelolaan sumber daya. Ukur keberhasilan dari keberlanjutan, bukan tampilan."]
 ];
-function chooseDeck(name){if(name==="iching"){window.location.href="../iching/deck.html";return}selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
+function chooseDeck(name){selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
 document.querySelectorAll(".deck").forEach(b=>b.addEventListener("click",()=>chooseDeck(b.dataset.deck)));
 function randomItem(list){return list[Math.floor(Math.random()*list.length)]}
 function draw(){
@@ -157,12 +157,14 @@ function draw(){
   const data=window.VIATOR_ICHING_DATA;
   if(!data||!data.hexagrams){alert("Data I Ching belum dapat dimuat. Coba muat ulang halaman.");return}
   const h=randomItem(data.hexagrams),v=data.viatorInterpretations&&data.viatorInterpretations[h.number];
-  card={deck:"I CHING",number:"HEKSAGRAM "+String(h.number).padStart(2,"0"),glyph:h.symbol||"☯",title:(h.pinyin||"")+ " · "+(h.hanzi||""),meaning:h.gloss||"Pola keadaan dan perubahan.",focus:v&&v.title?v.title:"Pembacaan keadaan",reading:v&&v.reading?v.reading:"Amati pola yang sedang terbentuk. Periksa faktor yang menopang keadaan dan faktor yang menghambat perubahan.",risk:v&&v.risk?v.risk:"Hindari menyimpulkan terlalu cepat dari satu tanda.",practice:v&&v.practice?v.practice:"Tentukan satu hal konkret yang dapat diamati atau dilakukan.",prompt:v&&v.questions&&v.questions[0]?v.questions[0]:"Apa yang sedang berubah, dan bagian mana yang dapat kamu pengaruhi?"};
+  card={deck:"I CHING",number:"HEKSAGRAM "+String(h.number).padStart(2,"0"),image:"../assets/IChing/"+String(h.number).padStart(2,"0")+"iching.png",glyph:h.symbol||"☯",title:(h.pinyin||"")+ " · "+(h.hanzi||""),meaning:h.gloss||"Pola keadaan dan perubahan.",focus:v&&v.title?v.title:"Pembacaan keadaan",reading:v&&v.reading?v.reading:"Amati pola yang sedang terbentuk. Periksa faktor yang menopang keadaan dan faktor yang menghambat perubahan.",risk:v&&v.risk?v.risk:"Hindari menyimpulkan terlalu cepat dari satu tanda.",practice:v&&v.practice?v.practice:"Tentukan satu hal konkret yang dapat diamati atau dilakukan.",prompt:v&&v.questions&&v.questions[0]?v.questions[0]:"Apa yang sedang berubah, dan bagian mana yang dapat kamu pengaruhi?"};
  }
  lastCard=card;
  $("deck-label").textContent=card.deck+" · KARTU TERPILIH";
  $("question-shown").textContent="“"+question+"”";
  $("card-number").textContent=card.number;
+ const cardImage=$("card-image");
+ if(card.image){cardImage.src=card.image+"?v=1";cardImage.hidden=false;$("card-glyph").hidden=true}else{cardImage.removeAttribute("src");cardImage.hidden=true;$("card-glyph").hidden=false}
  $("card-glyph").textContent=card.glyph;
  $("card-title").textContent=card.title;
  $("card-meaning").textContent=card.meaning;
