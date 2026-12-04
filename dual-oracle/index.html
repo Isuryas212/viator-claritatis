@@ -146,13 +146,14 @@ const tarot=[
 ["Queen of Pentacles","Perawatan, kecukupan, dan pengelolaan. Rawat kebutuhan nyata secara bijak."],
 ["King of Pentacles","Kemapanan dan pengelolaan sumber daya. Ukur keberhasilan dari keberlanjutan, bukan tampilan."]
 ];
+const tarotImageFiles=["01_0_the_fool.jpg","02_i_the_magician.jpg","03_ii_the_high_priestess.jpg","04_iii_the_empress.jpg","05_iv_the_emperor.jpg","06_v_the_hierophant.jpg","07_vi_the_lovers.jpg","08_vii_the_chariot.jpg","09_viii_strength.jpg","10_ix_the_hermit.jpg","11_x_the_wheel_of_fortune.jpg","12_xi_justice.jpg","13_xii_the_hanged_man.jpg","14_xiii_death.jpg","15_xiv_temperance.jpg","16_xv_the_devil.jpg","17_xvi_the_tower.jpg","18_xvii_the_star.jpg","19_xviii_the_moon.jpg","20_xix_the_sun.jpg","21_xx_judgement.jpg","22_xxi_the_world.jpg","23_ace_of_wands.jpg","24_two_of_wands.jpg","25_three_of_wands.jpg","26_four_of_wands.jpg","27_five_of_wands.jpg","28_six_of_wands.jpg","29_seven_of_wands.jpg","30_eight_of_wands.jpg","31_nine_of_wands.jpg","32_ten_of_wands.jpg","33_page_of_wands.jpg","34_knight_of_wands.jpg","35_queen_of_wands.jpg","36_king_of_wands.jpg","37_ace_of_cups.jpg","38_two_of_cups.jpg","39_three_of_cups.jpg","40_four_of_cups.jpg","41_five_of_cups.jpg","42_six_of_cups.jpg","43_seven_of_cups.jpg","44_eight_of_cups.jpg","45_nine_of_cups.jpg","46_ten_of_cups.jpg","47_page_of_cups.jpg","48_knight_of_cups.jpg","49_queen_of_cups.jpg","50_king_of_cups.jpg","51_ace_of_swords.jpg","52_two_of_swords.jpg","53_three_of_swords.jpg","54_four_of_swords.jpg","55_five_of_swords.jpg","56_six_of_swords.jpg","57_seven_of_swords.jpg","58_eight_of_swords.jpg","59_nine_of_swords.jpg","60_ten_of_swords.jpg","61_page_of_swords.jpg","62_knight_of_swords.jpg","63_queen_of_swords.jpg","64_king_of_swords.jpg","65_ace_of_pentacles.jpg","66_two_of_pentacles.jpg","67_three_of_pentacles.jpg","68_four_of_pentacles.jpg","69_five_of_pentacles.jpg","70_six_of_pentacles.jpg","71_seven_of_pentacles.jpg","72_eight_of_pentacles.jpg","73_nine_of_pentacles.jpg","74_ten_of_pentacles.jpg","75_page_of_pentacles.jpg","76_knight_of_pentacles.jpg","77_queen_of_pentacles.jpg","78_king_of_pentacles.jpg"];
 function chooseDeck(name){selected=name;document.querySelectorAll(".deck").forEach(b=>b.classList.toggle("selected",b.dataset.deck===name));$("draw").disabled=false}
 document.querySelectorAll(".deck").forEach(b=>b.addEventListener("click",()=>chooseDeck(b.dataset.deck)));
 function randomItem(list){return list[Math.floor(Math.random()*list.length)]}
 function draw(){
  const question=$("question").value.trim();if(!question){$("question").focus();return}
  let card;
- if(selected==="tarot"){const c=randomItem(tarot);card={deck:"TAROT",number:"KARTU TAROT",glyph:"✧",title:c[0],meaning:c[1],focus:"Bacaan Tarot",reading:c[1],prompt:"Bagian mana dari makna ini yang paling berkaitan dengan pertanyaanmu? Bukti atau pengalaman apa yang mendukungnya?"}}
+ if(selected==="tarot"){const c=randomItem(tarot),i=tarot.indexOf(c);card={deck:"TAROT",number:"KARTU TAROT · "+String(i+1).padStart(2,"0"),image:"../assets/Tarot/"+tarotImageFiles[i],glyph:"✧",title:c[0],meaning:c[1],focus:"Bacaan Tarot",reading:c[1],prompt:"Bagian mana dari makna ini yang paling berkaitan dengan pertanyaanmu? Bukti atau pengalaman apa yang mendukungnya?"}}
  else{
   const data=window.VIATOR_ICHING_DATA;
   if(!data||!data.hexagrams){alert("Data I Ching belum dapat dimuat. Coba muat ulang halaman.");return}
@@ -164,7 +165,7 @@ function draw(){
  $("question-shown").textContent="“"+question+"”";
  $("card-number").textContent=card.number;
  const cardImage=$("card-image");
- if(card.image){cardImage.hidden=false;cardImage.style.display="block";cardImage.loading="eager";cardImage.decoding="async";cardImage.onerror=()=>{cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false};cardImage.src=card.image+"?v=2";$("card-glyph").hidden=true}else{cardImage.removeAttribute("src");cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false}
+ if(card.image){cardImage.hidden=false;cardImage.style.display="block";cardImage.loading="eager";cardImage.decoding="async";cardImage.alt="Ilustrasi "+card.deck+" "+card.number;cardImage.onerror=()=>{cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false};cardImage.src=card.image+"?v=3";$("card-glyph").hidden=true}else{cardImage.removeAttribute("src");cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false}
  $("card-glyph").textContent=card.glyph;
  $("card-title").textContent=card.title;
  $("card-meaning").textContent=card.meaning;
