@@ -164,7 +164,7 @@ function draw(){
  $("question-shown").textContent="“"+question+"”";
  $("card-number").textContent=card.number;
  const cardImage=$("card-image");
- if(card.image){cardImage.src=card.image+"?v=1";cardImage.hidden=false;$("card-glyph").hidden=true}else{cardImage.removeAttribute("src");cardImage.hidden=true;$("card-glyph").hidden=false}
+ if(card.image){cardImage.hidden=false;cardImage.style.display="block";cardImage.loading="eager";cardImage.decoding="async";cardImage.onerror=()=>{cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false};cardImage.src=card.image+"?v=2";$("card-glyph").hidden=true}else{cardImage.removeAttribute("src");cardImage.hidden=true;cardImage.style.display="none";$("card-glyph").hidden=false}
  $("card-glyph").textContent=card.glyph;
  $("card-title").textContent=card.title;
  $("card-meaning").textContent=card.meaning;
