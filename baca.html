@@ -43,12 +43,12 @@
  meta.textContent=n<=10?'Bacaan gratis · IVRAKEN — Saga One':'Akses premium · IVRAKEN — Saga One';
  if(n<=10){
   body.innerHTML='<p class="read-notice">Memuat teks bab…</p>';
-  fetch('data/ivraken-bab-'+n+'.json?v=20261217b').then(r=>{if(!r.ok)throw new Error('Bab belum tersedia');return r.json();}).then(data=>{
+  fetch('./data/ivraken-bab-'+n+'.json?v=20261217c').then(r=>{if(!r.ok)throw new Error('Bab belum tersedia');return r.json();}).then(data=>{
    title.textContent='Bab '+n+' — '+data.title;
    body.replaceChildren();
-   data.body.split(/\\n\\s*\\n/).forEach(paragraph=>{const p=document.createElement('p');p.textContent=paragraph;body.appendChild(p);});
+   data.body.split(/\n\s*\n/).forEach(paragraph=>{const p=document.createElement('p');p.textContent=paragraph;body.appendChild(p);});
    document.title=title.textContent+' | IVRAKEN';
-  }).catch(()=>{body.innerHTML='<p class="read-notice">Teks bab ini sedang disiapkan. Silakan kembali lagi nanti.</p>';});
+  }).catch(error=>{body.innerHTML='<p class="read-notice">Gagal memuat teks bab: '+String(error.message||error)+'<br>Periksa koneksi atau muat ulang halaman.</p>';});
  }
  else{body.innerHTML='<p class="read-notice">Bab ini termasuk akses premium. Teksnya tidak disimpan pada halaman publik GitHub. Untuk memperoleh akses, ikuti petunjuk pembayaran dan konfirmasi pada halaman IVRAKEN.</p><p><a class="read-link" href="ivraken.html#akses-premium">Informasi akses premium</a></p>';}
  prev.href=n>1?'baca.html?bab='+(n-1):'#';next.href=n<150?'baca.html?bab='+(n+1):'#';
