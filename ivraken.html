@@ -103,7 +103,7 @@
   const item=document.createElement('div'),free=chapter<=10;
   item.className='chapter-item '+(free?'free':'locked');
   const name=document.createElement('a');
-  name.href=chapter===5?'bab-5.html':chapter===6?'bab-6.html':chapter===7?'bab-7.html':chapter===8?'bab-8.html':chapter===9?'bab-9.html':chapter===10?'bab-10.html':'baca.html?bab='+chapter;
+  name.href=chapter===5?'https://isuryas212.github.io/viator-claritatis/bab-5.html?v=20261218b':chapter===6?'https://isuryas212.github.io/viator-claritatis/bab-6.html?v=20261218b':chapter===7?'https://isuryas212.github.io/viator-claritatis/bab-7.html?v=20261218b':chapter===8?'https://isuryas212.github.io/viator-claritatis/bab-8.html?v=20261218b':chapter===9?'https://isuryas212.github.io/viator-claritatis/bab-9.html?v=20261218b':chapter===10?'https://isuryas212.github.io/viator-claritatis/bab-10.html?v=20261218b':'https://isuryas212.github.io/viator-claritatis/baca.html?bab='+chapter;
   name.style.color='inherit';name.style.textDecoration='none';
   name.textContent='Bab '+chapter+(titles[chapter-1]?' — '+titles[chapter-1]:'');
   const status=document.createElement('small');status.textContent=free?'GRATIS':'TERKUNCI';
