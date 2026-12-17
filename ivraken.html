@@ -92,10 +92,17 @@
 (function(){
  const target=document.getElementById('ivraken-chapters');if(!target)return;
  const fragment=document.createDocumentFragment();
+ const titles=[
+ 'Kematian yang Tidak Direncanakan','Nama yang Baru','Lima Belas Tahun Kemudian',
+ 'Anak-Anak Lembah','Putra Keluarga Theron','Harga Sebuah Kehidupan',
+ 'Putra Bangsawan','Hutan di Balik Lembah','Cerita tentang Dunia Lama',
+ 'Gelang Peninggalan Ayah'
+ ];
  for(let chapter=1;chapter<=150;chapter++){
   const item=document.createElement('div'),free=chapter<=10;
   item.className='chapter-item '+(free?'free':'locked');
-  const name=document.createElement('span');name.textContent='Bab '+chapter;
+  const name=document.createElement('span');
+  name.textContent='Bab '+chapter+(titles[chapter-1]?' — '+titles[chapter-1]:'');
   const status=document.createElement('small');status.textContent=free?'GRATIS':'TERKUNCI';
   item.append(name,status);fragment.appendChild(item);
  }
