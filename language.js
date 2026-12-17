@@ -2,6 +2,7 @@
 (() => {
   function install() {
     if (document.getElementById("vc-language-tools")) return;
+    const existingPicker = document.querySelector("[data-language-picker], #languageSelect, #language-selector");
     const style = document.createElement("style");
     style.id = "vc-language-tools-style";
     style.textContent = `
