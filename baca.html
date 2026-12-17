@@ -35,6 +35,7 @@
 <script>
 (function(){
  const params=new URLSearchParams(location.search),n=Number(params.get('bab')||1);
+ if(n===6){location.replace('bab-6.html');return;}
  const titles={1:'Kematian yang Tidak Direncanakan',2:'Nama yang Baru',3:'Lima Belas Tahun Kemudian',4:'Anak-Anak Lembah',5:'Putra Keluarga Theron',6:'Harga Sebuah Kehidupan',7:'Putra Bangsawan',8:'Hutan di Balik Lembah',9:'Cerita tentang Dunia Lama',10:'Gelang Peninggalan Ayah'};
  const title=document.getElementById('chapter-title'),meta=document.getElementById('chapter-meta'),body=document.getElementById('chapter-body');
  const prev=document.getElementById('previous'),next=document.getElementById('next');
