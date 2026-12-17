@@ -103,7 +103,7 @@
   const item=document.createElement('div'),free=chapter<=10;
   item.className='chapter-item '+(free?'free':'locked');
   const name=document.createElement('a');
-  name.href=chapter===5?'bab-5.html':'baca.html?bab='+chapter;
+  name.href=chapter===5?'bab-5.html':chapter===6?'bab-6.html':'baca.html?bab='+chapter;
   name.style.color='inherit';name.style.textDecoration='none';
   name.textContent='Bab '+chapter+(titles[chapter-1]?' — '+titles[chapter-1]:'');
   const status=document.createElement('small');status.textContent=free?'GRATIS':'TERKUNCI';
