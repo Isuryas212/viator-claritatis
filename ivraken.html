@@ -72,6 +72,25 @@
 <p class="reader-note">Daftar ini merupakan penanda struktur akses. Bab belum tersedia untuk dibaca sampai teks naskah asli dimasukkan dan diperiksa. Tidak ada isi cerita yang dibuat-buat.</p>
 </div>
 </section>
+
+<section class="reader-section" id="akun-pembaca">
+<h2>Akun pembaca</h2>
+<div class="reader-panel">
+<p>Masuk atau buat akun untuk menyiapkan identitas pembaca. Pendaftaran akun belum otomatis membuka bab premium.</p>
+<form id="reader-auth-form" style="display:grid;gap:12px;max-width:460px">
+<label for="reader-email">Email</label>
+<input id="reader-email" type="email" autocomplete="email" required style="padding:12px;border:1px solid #493b27;border-radius:6px;background:#171411;color:var(--text)">
+<label for="reader-password">Kata sandi (minimal 6 karakter)</label>
+<input id="reader-password" type="password" autocomplete="current-password" minlength="6" required style="padding:12px;border:1px solid #493b27;border-radius:6px;background:#171411;color:var(--text)">
+<div class="reader-actions">
+<button class="reader-link primary" type="submit" id="reader-signin">Masuk</button>
+<button class="reader-link" type="button" id="reader-signup">Daftar</button>
+<button class="reader-link" type="button" id="reader-signout" hidden>Keluar</button>
+</div>
+</form>
+<p id="reader-auth-status" class="reader-note" role="status" aria-live="polite">Memeriksa status akun…</p>
+</div>
+</section>
 <section class="reader-section" id="akses-premium">
 <h2>Akses premium</h2>
 <div class="reader-panel">
@@ -88,6 +107,29 @@
 </div>
 </section>
 <footer class="reader-footer"><p><strong>viator claritatis</strong> · Ruang Fiksi</p><p><a href="book.html">Kembali ke Novel</a></p><p>© 2026 Iwan Surya</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const status=document.getElementById('reader-auth-status');
+ const form=document.getElementById('reader-auth-form');
+ if(!window.supabase||!form){if(status)status.textContent='Layanan akun belum dapat dimuat. Periksa koneksi lalu muat ulang halaman.';return;}
+ const client=window.supabase.createClient('https://zsyjaiyxmsmzwhkbbkca.supabase.co','sb_publishable_dUzmIFoudRYtwhC4jNyxKQ_S6b_yYQF');
+ const email=document.getElementById('reader-email');
+ const password=document.getElementById('reader-password');
+ const signout=document.getElementById('reader-signout');
+ const signin=document.getElementById('reader-signin');
+ const signup=document.getElementById('reader-signup');
+ function showSession(session){
+  if(session){status.textContent='Masuk sebagai '+(session.user.email||'pengguna')+'. Akun aktif, tetapi akses premium tetap memerlukan verifikasi pembayaran.';signout.hidden=false;signin.hidden=true;signup.hidden=true;}
+  else{status.textContent='Belum masuk. Bab gratis nantinya dapat dibaca tanpa akun.';signout.hidden=true;signin.hidden=false;signup.hidden=false;}
+ }
+ async function refresh(){const {data,error}=await client.auth.getSession();if(error){status.textContent='Gagal memeriksa sesi: '+error.message;return;}showSession(data.session);}
+ form.addEventListener('submit',async function(event){event.preventDefault();status.textContent='Sedang masuk…';const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(error){status.textContent='Tidak dapat masuk: '+error.message;return;}showSession(data.session);password.value='';});
+ signup.addEventListener('click',async function(){if(!form.reportValidity())return;status.textContent='Membuat akun…';const {data,error}=await client.auth.signUp({email:email.value.trim(),password:password.value,options:{emailRedirectTo:'https://isuryas212.github.io/viator-claritatis/ivraken.html'}});if(error){status.textContent='Pendaftaran gagal: '+error.message;return;}password.value='';status.textContent=data.session?'Akun berhasil dibuat dan sudah masuk.':'Pendaftaran diterima. Periksa email untuk konfirmasi sebelum masuk.';});
+ signout.addEventListener('click',async function(){status.textContent='Keluar…';const {error}=await client.auth.signOut();status.textContent=error?'Gagal keluar: '+error.message:'Kamu sudah keluar.';await refresh();});
+ client.auth.onAuthStateChange((_event,session)=>showSession(session));refresh();
+})();
+</script>
 <script>
 (function(){
  const target=document.getElementById('ivraken-chapters');if(!target)return;
