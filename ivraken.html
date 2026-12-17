@@ -27,6 +27,14 @@
 .reader-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .reader-link{display:inline-block;padding:11px 17px;border:1px solid var(--gold-border);border-radius:3px;color:var(--gold);text-decoration:none}
 .reader-link.primary{background:var(--gold);color:#17120f;font-weight:bold}
+.access-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.access-summary div{display:flex;flex-direction:column;gap:7px;padding:15px;border:1px solid var(--gold-border);border-radius:8px}
+.access-summary strong{color:var(--text)}.access-summary span{color:var(--gold);font-size:13px}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:22px 0}
+.chapter-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;border:1px solid #493b27;border-radius:6px;color:var(--muted);font-size:12px}
+.chapter-item.free{border-color:var(--gold-border);color:var(--gold)}.chapter-item.locked{opacity:.8}
+.chapter-item small{font-size:10px;color:var(--soft)}
+.price-label{color:var(--muted);margin-bottom:4px}.price-value{font:400 36px Georgia,serif;color:var(--gold);margin:4px 0 14px}
 .reader-footer{text-align:center;color:var(--soft);padding:30px 0;font-size:13px}
 .reader-footer a{color:var(--gold);text-decoration:none}
 @media(max-width:650px){.reader-hero{grid-template-columns:1fr}.reader-cover{max-width:260px}.reader-copy{text-align:left}.reader-shell{margin-top:20px}}
@@ -56,21 +64,44 @@
 </div>
 </section>
 <section class="reader-section" id="status-baca">
-<h2>Ruang baca</h2>
+<h2>Daftar bab</h2>
 <div class="reader-panel">
-<p><strong>Bab-bab IVRAKEN belum dibuka untuk dibaca langsung di situs.</strong></p>
-<p>Kerangka ruang baca sudah disiapkan. Daftar bab dan teksnya akan dimasukkan setelah naskah yang akan diterbitkan dipilih dan diperiksa.</p>
-<p class="reader-note">Tidak ada bab atau isi cerita yang dibuat-buat sebagai pengganti naskah asli.</p>
+<p>Ruang baca IVRAKEN disusun dalam 150 bab. Bab 1–10 direncanakan terbuka gratis, sedangkan Bab 11–150 termasuk akses premium.</p>
+<div class="access-summary"><div><strong>Bab 1–10</strong><span>Gratis</span></div><div><strong>Bab 11–150</strong><span>Premium · Rp35.000</span></div></div>
+<div class="chapter-grid" id="ivraken-chapters" aria-label="Daftar 150 bab IVRAKEN"></div>
+<p class="reader-note">Daftar ini merupakan penanda struktur akses. Bab belum tersedia untuk dibaca sampai teks naskah asli dimasukkan dan diperiksa. Tidak ada isi cerita yang dibuat-buat.</p>
+</div>
+</section>
+<section class="reader-section" id="akses-premium">
+<h2>Akses premium</h2>
+<div class="reader-panel">
+<p class="price-label">Akses permanen Bab 11–150</p><p class="price-value">Rp35.000</p>
+<p>Satu kali pembelian untuk seluruh 140 bab premium IVRAKEN — Saga One. Tidak ada biaya berlangganan.</p>
+<p class="reader-note">Pembayaran dan pembukaan akses belum aktif. Sistem harus lebih dahulu memverifikasi transaksi dan hak baca melalui layanan server yang aman.</p>
 </div>
 </section>
 <section class="reader-section">
 <h2>Ketentuan akses</h2>
 <div class="reader-panel">
-<p>Prinsip akses situs: pengunjung dapat membuka halaman tanpa akun. Bab yang ditetapkan gratis nantinya dapat dibaca tanpa login. Akses berbayar baru akan diterapkan setelah sistem pembayaran dan verifikasi hak baca tersedia dengan aman.</p>
-<p class="reader-note">Saat ini halaman ini merupakan purwarupa katalog dan ruang baca, belum memproses akun maupun pembayaran.</p>
+<p>Pengunjung dapat membuka situs tanpa akun. Bab gratis nantinya dapat dibaca tanpa login. Akses premium diberikan setelah pembayaran terverifikasi.</p>
+<p class="reader-note">GitHub Pages hanya digunakan untuk halaman publik. Naskah premium tidak akan disimpan di berkas publik situs.</p>
 </div>
 </section>
 <footer class="reader-footer"><p><strong>viator claritatis</strong> · Ruang Fiksi</p><p><a href="book.html">Kembali ke Novel</a></p><p>© 2026 Iwan Surya</p></footer>
+<script>
+(function(){
+ const target=document.getElementById('ivraken-chapters');if(!target)return;
+ const fragment=document.createDocumentFragment();
+ for(let chapter=1;chapter<=150;chapter++){
+  const item=document.createElement('div'),free=chapter<=10;
+  item.className='chapter-item '+(free?'free':'locked');
+  const name=document.createElement('span');name.textContent='Bab '+chapter;
+  const status=document.createElement('small');status.textContent=free?'GRATIS':'TERKUNCI';
+  item.append(name,status);fragment.appendChild(item);
+ }
+ target.appendChild(fragment);
+})();
+</script>
 </main>
 </body>
 </html>
