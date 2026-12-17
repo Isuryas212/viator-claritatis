@@ -43,7 +43,7 @@
  meta.textContent=n<=10?'Bacaan gratis · IVRAKEN — Saga One':'Akses premium · IVRAKEN — Saga One';
  if(n<=10){
   body.innerHTML='<p class="read-notice">Memuat teks bab…</p>';
-  fetch('data/ivraken-bab-'+n+'.json').then(r=>{if(!r.ok)throw new Error('Bab belum tersedia');return r.json();}).then(data=>{
+  fetch('data/ivraken-bab-'+n+'.json?v=20261217').then(r=>{if(!r.ok)throw new Error('Bab belum tersedia');return r.json();}).then(data=>{
    title.textContent='Bab '+n+' — '+data.title;
    body.replaceChildren();
    data.body.split(/\\n\\s*\\n/).forEach(paragraph=>{const p=document.createElement('p');p.textContent=paragraph;body.appendChild(p);});
