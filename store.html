@@ -97,6 +97,33 @@
       <a class="shop-button" href="#pembayaran" onclick="document.getElementById('product-select').value='ars';document.getElementById('product-select').dispatchEvent(new Event('change'))">Pesan buku ini ↓</a>
     </section>
 
+
+    <section class="shop-panel" aria-labelledby="arsitektur-title">
+      <p class="shop-kicker">PRODUK DIGITAL KETIGA · VC-002</p>
+      <h2 id="arsitektur-title">Arsitektur Realitas</h2>
+      <img class="shop-cover" src="assets/images/arsitektur-realitas-front.jpg" alt="Sampul buku Arsitektur Realitas">
+      <p class="shop-subtitle">Naskah Fondasi Viator Claritatis</p>
+      <p>Eksplorasi mengenai realitas, struktur pemahaman, dan cara manusia membangun pengetahuan. Salah satu naskah fondasi viator claritatis.</p>
+      <div class="shop-tags"><span class="shop-tag">Edisi digital</span><span class="shop-tag">PDF</span></div>
+      <div class="shop-price">Rp59.000</div>
+      <p class="shop-note"><strong>HARGA PELUNCURAN · 5 PEMBELI PERTAMA</strong><br>Harga normal: Rp69.000. Kuota dihitung khusus untuk judul ini.</p>
+      <p class="shop-note">Satu kali pembayaran. Berkas PDF dikirim secara pribadi melalui email setelah pembayaran terverifikasi.</p>
+      <a class="shop-button" href="#pembayaran" onclick="document.getElementById('product-select').value='arsitektur';document.getElementById('product-select').dispatchEvent(new Event('change'))">Pesan buku ini ↓</a>
+    </section>
+
+    <section class="shop-panel" aria-labelledby="viator-math-title">
+      <p class="shop-kicker">PRODUK DIGITAL KEEMPAT · VC-004</p>
+      <h2 id="viator-math-title">Viator Math</h2>
+      <img class="shop-cover" src="assets/images/file_000000007d888207882f7c482da50fcc.png" alt="Sampul buku Viator Math">
+      <p class="shop-subtitle">Naskah Fondasi Viator Claritatis</p>
+      <p>Eksplorasi hubungan matematika, pola, dan proses memahami realitas melalui pendekatan Viator. Gagasan matematisnya juga menjadi salah satu sumber DNA konseptual bagi novel Variabel Sunyi, tanpa menjadikan keduanya satu karya.</p>
+      <div class="shop-tags"><span class="shop-tag">Edisi digital</span><span class="shop-tag">PDF</span></div>
+      <div class="shop-price">Rp49.000</div>
+      <p class="shop-note"><strong>HARGA PELUNCURAN · 5 PEMBELI PERTAMA</strong><br>Harga normal: Rp59.000. Kuota dihitung khusus untuk judul ini.</p>
+      <p class="shop-note">Satu kali pembayaran. Berkas PDF dikirim secara pribadi melalui email setelah pembayaran terverifikasi.</p>
+      <a class="shop-button" href="#pembayaran" onclick="document.getElementById('product-select').value='math';document.getElementById('product-select').dispatchEvent(new Event('change'))">Pesan buku ini ↓</a>
+    </section>
+
     <section class="shop-panel" id="pembayaran">
       <h3>1. Pilih metode pembayaran</h3>
       <div class="shop-method">
@@ -125,6 +152,8 @@
           <select name="product" id="product-select">
             <option value="via">Via Silentii et Claritatis — Rp39.000</option>
             <option value="ars">Ars Vivendi — Rp49.000</option>
+            <option value="arsitektur">Arsitektur Realitas — Rp59.000</option>
+            <option value="math">Viator Math — Rp49.000</option>
           </select>
         </label>
         <label>Nama pembeli
@@ -176,8 +205,14 @@
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const selected = document.getElementById('product-select').value;
-      const productName = selected === 'ars' ? 'Ars Vivendi' : 'Via Silentii et Claritatis';
-      const productPrice = selected === 'ars' ? 'Rp49.000' : 'Rp39.000';
+      const products = {
+        via: { name: 'Via Silentii et Claritatis', price: 'Rp39.000' },
+        ars: { name: 'Ars Vivendi', price: 'Rp49.000' },
+        arsitektur: { name: 'Arsitektur Realitas', price: 'Rp59.000' },
+        math: { name: 'Viator Math', price: 'Rp49.000' }
+      };
+      const productName = products[selected].name;
+      const productPrice = products[selected].price;
       const message = [
         'Halo, saya ingin memesan buku digital ' + productName + '.',
         'Nama: ' + data.get('buyer'),
