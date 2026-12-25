@@ -4,14 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://isuryas212.github.io/viator-claritatis/eksperimen-metode-naratif.html">
-<title>Eksperimen Metode Naratif | viator claritatis</title>
-<meta name="description" content="Ruang eksperimen penulisan viator claritatis: menguji berbagai metode penyajian melalui transformasi satu naskah sumber menjadi bentuk naratif yang berbeda.">
+<title>Narrative Research Studio | viator claritatis</title>
+<meta name="description" content="Ruang penelitian metode naratif viator claritatis. Menguji bagaimana satu cerita dapat disajikan melalui berbagai bentuk tanpa kehilangan substansinya.">
 <meta name="author" content="Iwan Surya">
-<meta name="theme-color" content="#080706">
+<meta name="theme-color" content="#171714">
 <link rel="icon" href="viator-favicon.png">
 <link rel="stylesheet" href="style.css?v=19">
+<style>
+/* NARRATIVE RESEARCH STUDIO — page-scoped editorial identity */
+.nrs-page{--nrs-ink:#171714;--nrs-paper:#e9e5da;--nrs-muted:#aaa99e;--nrs-line:rgba(233,229,218,.18);--nrs-copper:#bd8d62;background:var(--nrs-ink);color:var(--nrs-paper);font-family:Georgia,"Times New Roman",serif}
+.nrs-page .catalog-brandbar{background:#171714;border-color:var(--nrs-line)}
+.nrs-page .catalog-brand{color:var(--nrs-paper)}
+.nrs-page .catalog-brand-mark{color:var(--nrs-copper)}
+.nrs-page .catalog-brand small{color:#a8a397}
+.nrs-page .catalog-home-link{color:var(--nrs-paper)}
+.nrs-page .catalog-nav{background:rgba(23,23,20,.97);border-color:var(--nrs-line)}
+.nrs-page .catalog-nav a{color:#c2beb2;font-family:Arial,sans-serif}
+.nrs-page .catalog-nav a[aria-current=page]{color:var(--nrs-paper);background:rgba(189,141,98,.13);border-color:rgba(189,141,98,.48)}
+.nrs-page .language-tools{background:#1b1b17;border-color:var(--nrs-line);font-family:Arial,sans-serif}
+.nrs-page .language-tools label{color:var(--nrs-copper)}
+.nrs-page .language-tools select{background:#22221d;color:var(--nrs-paper);border-color:#5c5144}
+.nrs-shell{width:min(1180px,calc(100% - 48px));margin:auto;padding:54px 0 72px}
+.nrs-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.55fr);gap:48px;align-items:end;padding:34px 0 58px;border-bottom:1px solid var(--nrs-line)}
+.nrs-eyebrow,.nrs-label{font:700 10px/1.4 Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--nrs-copper)}
+.nrs-hero h1{max-width:760px;margin:19px 0 15px;font-size:clamp(42px,7vw,78px);font-weight:400;line-height:.98;letter-spacing:-2.8px}
+.nrs-hero h1 span{display:block;color:var(--nrs-copper);font-style:italic}
+.nrs-subtitle{font-size:clamp(17px,2vw,22px);color:#d0cabe;margin-bottom:20px}
+.nrs-intro{max-width:670px;color:#b8b5aa;font:15px/1.8 Arial,sans-serif}
+.nrs-side-note{padding:22px 0 5px 24px;border-left:1px solid var(--nrs-copper)}
+.nrs-side-note strong{display:block;font-size:18px;font-weight:400;line-height:1.45}
+.nrs-side-note p{margin-top:12px;color:var(--nrs-muted);font:12px/1.7 Arial,sans-serif}
+.nrs-index{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.nrs-index span{padding:7px 10px;border:1px solid var(--nrs-line);color:#c7c2b6;font:9px Arial,sans-serif;letter-spacing:1px}
+.nrs-section{padding:48px 0;border-bottom:1px solid var(--nrs-line)}
+.nrs-section-head{display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:start;margin-bottom:26px}
+.nrs-section-head h2{font-size:clamp(27px,4vw,39px);font-weight:400;line-height:1.1}
+.nrs-section-head p{max-width:650px;color:#aaa99e;font:13px/1.8 Arial,sans-serif}
+.nrs-principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--nrs-line);border-bottom:1px solid var(--nrs-line)}
+.nrs-principle{padding:22px 22px 24px 0}
+.nrs-principle+.nrs-principle{padding-left:22px;border-left:1px solid var(--nrs-line)}
+.nrs-principle b{display:block;margin-bottom:10px;color:var(--nrs-copper);font:10px Arial,sans-serif;letter-spacing:1.5px}
+.nrs-principle h3{font-size:20px;font-weight:400;margin-bottom:8px}
+.nrs-principle p{color:#aaa99e;font:12px/1.7 Arial,sans-serif}
+.nrs-worklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--nrs-line)}
+.nrs-work{display:grid;grid-template-columns:52px 1fr;gap:15px;padding:23px 22px 23px 0;border-bottom:1px solid var(--nrs-line)}
+.nrs-work:nth-child(even){padding-left:22px;border-left:1px solid var(--nrs-line)}
+.nrs-number{color:var(--nrs-copper);font:12px Arial,sans-serif;padding-top:4px}
+.nrs-work h3{font-size:22px;font-weight:400;margin-bottom:7px}
+.nrs-work p{color:#aaa99e;font:12px/1.7 Arial,sans-serif}
+.nrs-state{display:inline-block;margin-top:11px;padding:5px 8px;border:1px solid rgba(189,141,98,.38);color:#d6b18d;font:9px Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+.nrs-state.done{border-color:rgba(164,183,151,.35);color:#b9c9ae}
+.nrs-method-band{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--nrs-line);border:1px solid var(--nrs-line)}
+.nrs-metric{padding:22px;background:#1d1d19}
+.nrs-metric strong{display:block;color:var(--nrs-copper);font-size:36px;font-weight:400;line-height:1}
+.nrs-metric span{display:block;margin-top:10px;color:#b8b5aa;font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.nrs-method-note{margin-top:18px;padding:18px 20px;border-left:2px solid var(--nrs-copper);background:#1d1d19;color:#b8b5aa;font:12px/1.8 Arial,sans-serif}
+.nrs-method-note strong{color:var(--nrs-paper)}
+.nrs-evaluation{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nrs-evaluation div{padding-top:15px;border-top:1px solid var(--nrs-copper)}
+.nrs-evaluation h3{font-size:17px;font-weight:400;margin-bottom:7px}
+.nrs-evaluation p{color:#aaa99e;font:12px/1.7 Arial,sans-serif}
+.nrs-footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;color:#8f8d83;font:11px Arial,sans-serif}
+.nrs-footer a{color:var(--nrs-copper);text-decoration:none}
+@media(max-width:700px){
+ .nrs-shell{width:calc(100% - 30px);padding:28px 0 50px}
+ .nrs-hero{grid-template-columns:1fr;gap:24px;padding:23px 0 38px}
+ .nrs-hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-1.8px}
+ .nrs-side-note{padding:15px 0 0;border-left:0;border-top:1px solid var(--nrs-copper)}
+ .nrs-section{padding:34px 0}
+ .nrs-section-head{grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+ .nrs-principles{grid-template-columns:1fr}
+ .nrs-principle,.nrs-principle+.nrs-principle{padding:18px 0;border-left:0}
+ .nrs-principle+.nrs-principle{border-top:1px solid var(--nrs-line)}
+ .nrs-worklist{grid-template-columns:1fr}
+ .nrs-work,.nrs-work:nth-child(even){padding:18px 0;border-left:0}
+ .nrs-method-band{grid-template-columns:1fr}
+ .nrs-metric{padding:16px 18px}
+ .nrs-metric strong{font-size:30px}
+ .nrs-evaluation{grid-template-columns:1fr;gap:15px}
+}
+</style>
 </head>
-<body class="catalog-page">
+<body class="catalog-page nrs-page">
 <header class="catalog-brandbar">
 <a class="catalog-brand" href="index.html"><span class="catalog-brand-mark">✧</span><span><strong>viator claritatis</strong><small>RUANG GAGASAN</small></span></a>
 <p>Ikuti perkembangan tanpa kehilangan diri.</p>
@@ -26,61 +100,62 @@
 <option value="">Pilih bahasa…</option><option value="id">Bahasa Indonesia — asli</option><option value="en">English</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="tl">Filipino</option>
 </select><span>Terjemahan otomatis oleh Google</span>
 </div>
-<main class="catalog-wrap">
-<header class="catalog-hero">
-<p class="catalog-kicker">RUANG PENELITIAN PENULISAN · 01</p>
-<h1>Eksperimen Metode Naratif</h1>
-<h2>Satu cerita. Berbagai cara penyajian.</h2>
-<p>Ruang pengujian metode penulisan dalam viator claritatis. Satu naskah sumber akan diolah ke beberapa bentuk penyajian untuk mengamati bagaimana perubahan struktur, suara, sudut pandang, dan cara penyampaian memengaruhi pengalaman membaca.</p>
-<div class="catalog-introline"><span class="catalog-chip">EKSPERIMEN SASTRA</span><span class="catalog-chip">METODE PENYAJIAN</span><span class="catalog-chip">PENGEMBANGAN TERBUKA</span></div>
+<main class="nrs-shell">
+<header class="nrs-hero">
+<div>
+<p class="nrs-eyebrow">VIATOR CLARITATIS / RESEARCH SERIES 01</p>
+<h1>Narrative <span>Research Studio</span></h1>
+<p class="nrs-subtitle">Satu cerita. Berbagai cara penyajian.</p>
+<p class="nrs-intro">Ruang penelitian untuk menguji bagaimana metode penyajian mengubah pengalaman membaca. Yang diteliti bukan hanya bentuk kalimat, tetapi juga suara, struktur, sudut pandang, ritme, dan cara pembaca menyusun makna.</p>
+<div class="nrs-index"><span>METODE NARATIF</span><span>EKSPERIMEN TERBANDINGKAN</span><span>ARSIP TERBUKA</span></div>
+</div>
+<aside class="nrs-side-note">
+<p class="nrs-label">LANDASAN PENELITIAN</p>
+<strong>Naskah sumber tidak diganti. Setiap transformasi berdiri sebagai versi alternatif.</strong>
+<p>Eksperimen menjaga jarak antara karya asal dan bentuk uji agar perubahan dapat diamati tanpa menghapus pijakan awal.</p>
+</aside>
 </header>
-<section class="catalog-section">
-<div class="catalog-section-head"><h2>Tujuan eksperimen</h2><p>Eksperimen ini tidak mencari satu format yang paling unggul. Tujuannya menguji kemungkinan dan batas setiap metode melalui perbandingan yang terukur.</p></div>
-<div class="catalog-grid">
-<article class="catalog-card"><span class="catalog-kicker">01 / SUMBER</span><h3>Satu naskah sebagai patokan</h3><p>Setiap pengujian berangkat dari satu naskah sumber yang telah dipilih. Naskah sumber disimpan utuh sebagai pembanding.</p></article>
-<article class="catalog-card"><span class="catalog-kicker">02 / TRANSFORMASI</span><h3>Bentuk penyajian berbeda</h3><p>Naskah diolah melalui metode berbeda, misalnya narasi umum, pure dialog, epistolary, dokumenter, fragmen, atau aliran kesadaran.</p></article>
-<article class="catalog-card"><span class="catalog-kicker">03 / EVALUASI</span><h3>Bandingkan hasilnya</h3><p>Hasil ditelaah dari keterbacaan, kejelasan peristiwa, karakter, ritme, ketegangan, dampak emosional, dan kesetiaan terhadap inti cerita.</p></article>
+<section class="nrs-section">
+<div class="nrs-section-head"><p class="nrs-label">01 / KERANGKA</p><div><h2>Apa yang sedang diuji?</h2><p>Penelitian ini membandingkan beberapa cara menyampaikan cerita yang sama. Tidak ada metode yang ditetapkan sebagai pemenang sebelum hasilnya dibaca dan diperiksa.</p></div></div>
+<div class="nrs-principles">
+<article class="nrs-principle"><b>01 — SUMBER</b><h3>Satu naskah sebagai patokan</h3><p>Naskah asli dipertahankan utuh dan menjadi titik pembanding bagi seluruh versi eksperimen.</p></article>
+<article class="nrs-principle"><b>02 — TRANSFORMASI</b><h3>Bentuk penyajian alternatif</h3><p>Struktur, suara, sudut pandang, atau perangkat penyampaian diubah sesuai metode yang diuji.</p></article>
+<article class="nrs-principle"><b>03 — EVALUASI</b><h3>Perbedaan dicatat</h3><p>Setiap penguatan, kehilangan, dan perubahan penekanan dicatat agar hasilnya dapat ditelaah.</p></article>
 </div>
 </section>
-<section class="catalog-section">
-<div class="catalog-section-head"><h2>Prinsip kerja</h2><p>Aturan dasar agar hasil eksperimen dapat dibandingkan secara adil.</p></div>
-<div class="catalog-grid">
-<article class="catalog-card"><h3>Naskah asli tetap utuh</h3><p>Transformasi dibuat sebagai naskah alternatif. Tidak menggantikan atau menimpa naskah sumber.</p></article>
-<article class="catalog-card"><h3>Substansi dijaga</h3><p>Kejadian utama, motivasi tokoh, hubungan sebab-akibat, dan informasi penting dipertahankan sejauh metode penyajian memungkinkan.</p></article>
-<article class="catalog-card"><h3>Perubahan dicatat</h3><p>Perbedaan yang muncul karena tuntutan metode dicatat, termasuk informasi yang menjadi lebih kuat, lebih lemah, atau berubah penekanannya.</p></article>
-<article class="catalog-card"><h3>Tidak menetapkan pemenang lebih awal</h3><p>Setiap metode dinilai berdasarkan hasil nyata. Format yang berbeda dapat memiliki kekuatan dan keterbatasan masing-masing.</p></article>
+<section class="nrs-section">
+<div class="nrs-section-head"><p class="nrs-label">02 / NASKAH</p><div><h2>Enam karya dalam ruang eksperimen</h2><p>Dua karya telah mewakili pengujian pure dialog. Empat karya lainnya masih menggunakan narasi umum dan menjadi ruang transformasi berikutnya.</p></div></div>
+<div class="nrs-worklist">
+<article class="nrs-work"><span class="nrs-number">01</span><div><h3>BANGKE</h3><p>Penyajian sepenuhnya melalui dialog dengan identitas pembicara ditampilkan secara jelas.</p><span class="nrs-state done">Pure dialog berlabel · sudah diuji</span></div></article>
+<article class="nrs-work"><span class="nrs-number">02</span><div><h3>NIRJEJAK</h3><p>Penyajian sepenuhnya melalui dialog tanpa label pembicara; identitas suara dibaca dari konteks percakapan.</p><span class="nrs-state done">Pure dialog tanpa label · sudah diuji</span></div></article>
+<article class="nrs-work"><span class="nrs-number">03</span><div><h3>HUMAN SPIRAL</h3><p>Naskah saat ini menggunakan narasi umum. Metode transformasi berikutnya akan dipilih setelah karakter naskah ditelaah.</p><span class="nrs-state">Narasi umum · menunggu pemetaan</span></div></article>
+<article class="nrs-work"><span class="nrs-number">04</span><div><h3>VARIABEL SUNYI</h3><p>Naskah saat ini menggunakan narasi umum. Metode transformasi berikutnya akan dipilih setelah karakter naskah ditelaah.</p><span class="nrs-state">Narasi umum · menunggu pemetaan</span></div></article>
+<article class="nrs-work"><span class="nrs-number">05</span><div><h3>RAVA-TENURI</h3><p>Naskah saat ini menggunakan narasi umum. Metode transformasi berikutnya akan dipilih setelah karakter naskah ditelaah.</p><span class="nrs-state">Narasi umum · menunggu pemetaan</span></div></article>
+<article class="nrs-work"><span class="nrs-number">06</span><div><h3>THE UNCAUSED NAME</h3><p>Naskah saat ini menggunakan narasi umum. Metode transformasi berikutnya akan dipilih setelah karakter naskah ditelaah.</p><span class="nrs-state">Narasi umum · menunggu pemetaan</span></div></article>
 </div>
 </section>
-<section class="catalog-section">
-<div class="catalog-section-head"><p class="catalog-kicker">CALON NASKAH SUMBER</p><h2>Enam karya dalam ruang eksperimen</h2><p>Judul berikut merupakan kandidat pengujian. Metode untuk setiap karya belum ditetapkan dan akan dipilih setelah naskahnya ditelaah.</p></div>
-<div class="catalog-grid">
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 01</span><h3>BANGKE</h3><p>Naskah sumber untuk menguji penyajian cerita sepenuhnya melalui dialog, dengan identitas pembicara ditampilkan secara jelas.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: pure dialog berlabel</span></div></article>
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 02</span><h3>HUMAN SPIRAL</h3><p>Calon naskah untuk pengujian dengan pendekatan narasi umum sebagai bentuk penyajian awal.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: narasi umum</span></div></article>
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 03</span><h3>THE UNCAUSED NAME</h3><p>Calon naskah untuk pengujian dengan pendekatan narasi umum sebagai bentuk penyajian awal.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: narasi umum</span></div></article>
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 04</span><h3>RAVA-TENURI</h3><p>Calon naskah untuk pengujian dengan pendekatan narasi umum sebagai bentuk penyajian awal.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: narasi umum</span></div></article>
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 05</span><h3>VARIABEL SUNYI</h3><p>Calon naskah untuk pengujian dengan pendekatan narasi umum sebagai bentuk penyajian awal.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: narasi umum</span></div></article>
-<article class="catalog-card"><span class="catalog-kicker">KANDIDAT · 06</span><h3>NIRJEJAK</h3><p>Naskah sumber untuk menguji penyajian cerita sepenuhnya melalui dialog tanpa label pembicara; identitas suara dikenali melalui konteks percakapan.</p><div class="catalog-meta"><span class="catalog-tag">Metode awal: pure dialog tanpa label</span></div></article>
+<section class="nrs-section">
+<div class="nrs-section-head"><p class="nrs-label">03 / PETA METODE</p><div><h2>Sepuluh metode penyajian</h2><p>Kerangka penelitian mencakup sepuluh metode. Dua metode pure dialog telah diuji melalui BANGKE dan NIRJEJAK. Delapan metode lainnya menjadi ruang eksplorasi.</p></div></div>
+<div class="nrs-method-band">
+<div class="nrs-metric"><strong>10</strong><span>Total metode dalam kerangka</span></div>
+<div class="nrs-metric"><strong>02</strong><span>Sudah terwakili dalam eksperimen</span></div>
+<div class="nrs-metric"><strong>08</strong><span>Ruang eksplorasi berikutnya</span></div>
+</div>
+<div class="nrs-method-note"><strong>Catatan kuratorial:</strong> daftar nama lengkap sepuluh metode akan ditampilkan setelah nomenklatur dan pengelompokannya dikunci. Halaman ini tidak mengisi kekosongan daftar dengan metode yang belum dikonfirmasi.</div>
+</section>
+<section class="nrs-section">
+<div class="nrs-section-head"><p class="nrs-label">04 / EVALUASI</p><div><h2>Bagaimana hasil dibaca?</h2><p>Setiap versi alternatif dibandingkan dengan naskah sumber menggunakan sejumlah aspek pengamatan yang sama.</p></div></div>
+<div class="nrs-evaluation">
+<div><h3>Keterbacaan dan kejelasan</h3><p>Apakah peristiwa, hubungan sebab-akibat, dan informasi penting tetap dapat dipahami?</p></div>
+<div><h3>Suara dan karakter</h3><p>Apakah tokoh tetap terasa utuh dan memiliki suara yang dapat dikenali?</p></div>
+<div><h3>Ritme dan dampak</h3><p>Bagaimana metode memengaruhi ketegangan, tempo, emosi, dan pengalaman pembaca?</p></div>
 </div>
 </section>
-<section class="catalog-section">
-<div class="catalog-section-head"><h2>Metode yang akan ditelaah</h2><p>Daftar awal ini terbuka untuk diperluas. Sebagian merupakan bentuk penyajian, sebagian merupakan teknik naratif yang dapat diterapkan secara mandiri atau digabungkan.</p></div>
-<div class="catalog-grid">
-<article class="catalog-card"><h3>Narasi umum</h3><p>Narasi dan dialog berjalan berdampingan.</p></article>
-<article class="catalog-card"><h3>Pure dialog berlabel</h3><p>Seluruh penyampaian melalui dialog dengan identitas pembicara.</p></article>
-<article class="catalog-card"><h3>Pure dialog tanpa label</h3><p>Identitas pembicara dikenali melalui konteks dan karakter suara.</p></article>
-
-<article class="catalog-card"><h3>Epistolary</h3><p>Cerita melalui surat, pesan, catatan, atau korespondensi.</p></article>
-<article class="catalog-card"><h3>Dokumenter / arsip</h3><p>Cerita disusun melalui laporan, transkrip, kesaksian, dan dokumen fiktif.</p></article>
-<article class="catalog-card"><h3>Prosa fragmentaris</h3><p>Peristiwa dibangun melalui potongan adegan, ingatan, dan fragmen.</p></article>
-<article class="catalog-card"><h3>Stream of consciousness</h3><p>Pengalaman disampaikan melalui arus kesadaran dan pikiran tokoh.</p></article>
-<article class="catalog-card"><h3>Multiple perspectives</h3><p>Satu rangkaian peristiwa dilihat dari beberapa perspektif.</p></article>
-<article class="catalog-card"><h3>Nonlinear narrative</h3><p>Urutan penyampaian tidak mengikuti kronologi peristiwa.</p></article>
-</div>
+<section class="nrs-section">
+<div class="nrs-section-head"><p class="nrs-label">05 / STATUS</p><div><h2>Penelitian masih terbuka</h2><p>Halaman ini menjadi catatan perkembangan. Hasil transformasi akan ditambahkan setelah metode, naskah pembanding, dan evaluasinya siap.</p></div></div>
+<div class="nrs-method-note"><strong>Status saat ini:</strong> dua eksperimen pure dialog telah dilakukan pada BANGKE dan NIRJEJAK. Empat naskah lainnya masih berada pada bentuk narasi umum. Belum ada hasil transformasi baru yang dipublikasikan melalui halaman ini.</div>
 </section>
-<section class="catalog-section">
-<div class="catalog-callout"><strong>Status: tahap perancangan.</strong> Belum ada transformasi naskah yang dipublikasikan di halaman ini. Setiap hasil eksperimen akan ditambahkan setelah naskah sumber, metode, dan hasil perbandingannya siap. Pencantuman sebuah judul sebagai kandidat tidak mengubah status publikasi atau hak atas naskah tersebut.</div>
-</section>
-<footer class="catalog-footer"><p><strong>viator claritatis</strong> · Ruang Gagasan</p><p>© 2026 Iwan Surya</p><p><a href="index.html">Kembali ke beranda ↑</a></p></footer>
+<footer class="nrs-footer"><span><strong>viator claritatis</strong> · Narrative Research Studio</span><span>© 2026 Iwan Surya</span><a href="index.html">Kembali ke beranda ↑</a></footer>
 </main>
 <script src="./language.js?v=20261218i"></script>
 <script src="./music.js?v=20261218h"></script>
