@@ -54,6 +54,15 @@
 .nrs-work p{color:#aaa99e;font:12px/1.7 Arial,sans-serif}
 .nrs-state{display:inline-block;margin-top:11px;padding:5px 8px;border:1px solid rgba(189,141,98,.38);color:#d6b18d;font:9px Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
 .nrs-state.done{border-color:rgba(164,183,151,.35);color:#b9c9ae}
+
+.nrs-method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--nrs-line);margin-top:24px}
+.nrs-method{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--nrs-line)}
+.nrs-method>b{color:var(--nrs-copper);font:12px Arial,sans-serif;padding-top:4px}
+.nrs-method h3{font-size:19px;font-weight:400;margin-bottom:8px}
+.nrs-method p{color:#aaa99e;font:12px/1.7 Arial,sans-serif}
+.nrs-method .nrs-example{margin-top:8px;color:#c9c4b8}
+.nrs-method .nrs-example strong{color:var(--nrs-paper)}
+.nrs-method .nrs-state{margin-top:10px}
 .nrs-method-band{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--nrs-line);border:1px solid var(--nrs-line)}
 .nrs-metric{padding:22px;background:#1d1d19}
 .nrs-metric strong{display:block;color:var(--nrs-copper);font-size:36px;font-weight:400;line-height:1}
@@ -78,7 +87,7 @@
  .nrs-principle+.nrs-principle{border-top:1px solid var(--nrs-line)}
  .nrs-worklist{grid-template-columns:1fr}
  .nrs-work,.nrs-work:nth-child(even){padding:18px 0;border-left:0}
- .nrs-method-band{grid-template-columns:1fr}
+ .nrs-method-band{grid-template-columns:1fr}\n .nrs-method-list{grid-template-columns:1fr}
  .nrs-metric{padding:16px 18px}
  .nrs-metric strong{font-size:30px}
  .nrs-evaluation{grid-template-columns:1fr;gap:15px}
@@ -135,23 +144,24 @@
 </div>
 </section>
 <section class="nrs-section">
-<div class="nrs-section-head"><p class="nrs-label">03 / PETA METODE</p><div><h2>Delapan metode transformasi</h2><p>Narasi umum menjadi naskah pembanding. Delapan metode berikut digunakan untuk menguji bagaimana cerita yang sama dapat menghasilkan pengalaman membaca yang berbeda.</p></div></div>
+<div class="nrs-section-head"><p class="nrs-label">03 / PETA METODE</p><div><h2>Sembilan metode penyajian</h2><p>Kerangka eksperimen saat ini mencakup sembilan metode. Dua metode pure dialog telah diuji melalui BANGKE dan NIRJEJAK. Tujuh metode lainnya menjadi ruang eksplorasi berikutnya.</p></div></div>
 <div class="nrs-method-band">
-<div class="nrs-metric"><strong>08</strong><span>Metode transformasi</span></div>
-<div class="nrs-metric"><strong>02</strong><span>Sudah diuji melalui karya</span></div>
-<div class="nrs-metric"><strong>06</strong><span>Belum diuji dalam karya</span></div>
+<div class="nrs-metric"><strong>09</strong><span>Total metode dalam kerangka</span></div>
+<div class="nrs-metric"><strong>02</strong><span>Sudah diuji melalui naskah</span></div>
+<div class="nrs-metric"><strong>07</strong><span>Metode untuk eksplorasi berikutnya</span></div>
 </div>
-<div class="nrs-worklist" style="margin-top:22px">
-<article class="nrs-work"><span class="nrs-number">01</span><div><h3>Pure Dialog Berlabel</h3><p>Seluruh cerita disampaikan melalui dialog dengan nama pembicara. Identitas suara dinyatakan secara langsung sehingga pembaca dapat mengikuti percakapan tanpa menebak siapa yang berbicara.</p><span class="nrs-state done">Sudah diuji · BANGKE</span></div></article>
-<article class="nrs-work"><span class="nrs-number">02</span><div><h3>Pure Dialog Tanpa Label</h3><p>Seluruh cerita disampaikan melalui dialog tanpa nama pembicara. Identitas suara dikenali melalui konteks, pilihan kata, respons, dan kesinambungan percakapan.</p><span class="nrs-state done">Sudah diuji · NIRJEJAK</span></div></article>
-<article class="nrs-work"><span class="nrs-number">03</span><div><h3>Epistolary</h3><p>Cerita disampaikan melalui surat, pesan, catatan, atau korespondensi. Pembaca menyusun peristiwa dari jejak komunikasi yang ditinggalkan para tokoh.</p><span class="nrs-state">Belum diuji</span></div></article>
-<article class="nrs-work"><span class="nrs-number">04</span><div><h3>Dokumenter / Arsip</h3><p>Cerita dibangun melalui laporan, transkrip, kesaksian, dan dokumen. Peristiwa hadir melalui kumpulan rekaman atau bukti yang dapat saling melengkapi maupun bertentangan.</p><span class="nrs-state">Belum diuji</span></div></article>
-<article class="nrs-work"><span class="nrs-number">05</span><div><h3>Prosa Fragmentaris</h3><p>Cerita disusun dari potongan adegan, ingatan, atau fragmen. Hubungan antarbagiannya dibangun oleh pembaca seiring informasi yang terkumpul.</p><span class="nrs-state">Belum diuji</span></div></article>
-<article class="nrs-work"><span class="nrs-number">06</span><div><h3>Stream of Consciousness</h3><p>Penyajian mengikuti arus pikiran dan kesadaran tokoh. Ingatan, persepsi, asosiasi, dan respons batin dapat mengalir tanpa selalu mengikuti susunan narasi konvensional.</p><span class="nrs-state">Belum diuji</span></div></article>
-<article class="nrs-work"><span class="nrs-number">07</span><div><h3>Multiple Perspectives</h3><p>Peristiwa yang sama dilihat dari beberapa sudut pandang. Setiap perspektif memberi informasi, penilaian, atau keterbatasan pengetahuan yang berbeda.</p><span class="nrs-state">Belum diuji</span></div></article>
-<article class="nrs-work"><span class="nrs-number">08</span><div><h3>Nonlinear Narrative</h3><p>Penyampaian cerita tidak mengikuti urutan waktu kronologis. Informasi masa lalu, masa kini, atau masa depan disusun untuk membentuk pemahaman secara bertahap.</p><span class="nrs-state">Belum diuji</span></div></article>
+<div class="nrs-method-list">
+<article class="nrs-method"><b>01</b><div><h3>Narasi Umum</h3><p>Cerita disampaikan melalui perpaduan narasi dan dialog. Narator dapat menggambarkan suasana, tindakan, pikiran, serta percakapan tokoh.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> narasi menggambarkan tokoh memasuki ruangan, lalu dialog memperlihatkan percakapan dan konflik yang terjadi.</p><span class="nrs-state">Bentuk dasar / pembanding</span></div></article>
+<article class="nrs-method"><b>02</b><div><h3>Pure Dialog Berlabel</h3><p>Seluruh cerita disampaikan melalui dialog. Nama atau identitas pembicara dicantumkan agar pembaca mengetahui siapa yang berbicara.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> “Raka: Kau melihatnya tadi malam?” — “Dira: Aku melihat seseorang di ujung jalan.”</p><span class="nrs-state done">Sudah diuji · BANGKE</span></div></article>
+<article class="nrs-method"><b>03</b><div><h3>Pure Dialog Tanpa Label</h3><p>Seluruh cerita disampaikan melalui dialog tanpa nama pembicara. Identitas suara dikenali dari konteks, pilihan kata, respons, dan kesinambungan percakapan.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> “Kau melihatnya tadi malam?” — “Aku melihat seseorang di ujung jalan.”</p><span class="nrs-state done">Sudah diuji · NIRJEJAK</span></div></article>
+<article class="nrs-method"><b>04</b><div><h3>Epistolary</h3><p>Cerita disampaikan melalui bentuk komunikasi tertulis seperti surat, pesan, catatan pribadi, jurnal, atau korespondensi antartokoh.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> rangkaian surat dua tokoh memperlihatkan hubungan mereka dan mengungkap informasi yang tidak disampaikan secara langsung.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
+<article class="nrs-method"><b>05</b><div><h3>Dokumenter / Arsip</h3><p>Cerita dibangun melalui kumpulan materi yang menyerupai dokumen: laporan, transkrip, kesaksian, catatan kejadian, atau arsip.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> sebuah peristiwa terungkap melalui laporan resmi, potongan wawancara saksi, dan catatan penyelidikan.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
+<article class="nrs-method"><b>06</b><div><h3>Prosa Fragmentaris</h3><p>Cerita disusun dari potongan adegan, ingatan, pengamatan, atau fragmen yang tidak selalu dijelaskan dalam urutan utuh.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> bab tersusun dari fragmen kenangan, adegan singkat, dan potongan percakapan yang perlahan membentuk gambaran peristiwa.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
+<article class="nrs-method"><b>07</b><div><h3>Stream of Consciousness</h3><p>Penyajian mengikuti arus pikiran dan kesadaran tokoh. Ingatan, asosiasi, persepsi, dan respons batin dapat mengalir tanpa selalu mengikuti susunan penjelasan formal.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> saat berjalan, tokoh mengamati jalan yang sepi, teringat percakapan lama, lalu pikirannya beralih ke ketakutan yang sedang ia hindari.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
+<article class="nrs-method"><b>08</b><div><h3>Multiple Perspectives</h3><p>Satu peristiwa atau rangkaian konflik ditampilkan melalui sudut pandang beberapa tokoh. Setiap perspektif dapat memberi informasi, penilaian, atau pemahaman yang berbeda.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> kejadian yang sama diceritakan oleh saksi, pihak yang dituduh, dan orang yang terdampak.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
+<article class="nrs-method"><b>09</b><div><h3>Nonlinear Narrative</h3><p>Urutan penyampaian cerita tidak mengikuti kronologi kejadian. Kilas balik, lompatan waktu, atau pengungkapan dari masa berbeda digunakan untuk membentuk pemahaman pembaca.</p><p class="nrs-example"><strong>Contoh penyajian:</strong> cerita dibuka dengan akibat sebuah peristiwa, beralih ke masa lalu, lalu kembali ke masa kini untuk mengungkap penyebabnya.</p><span class="nrs-state">Ruang eksplorasi</span></div></article>
 </div>
-<div class="nrs-method-note"><strong>Catatan pembanding:</strong> narasi umum tetap menjadi bentuk penyajian sumber dan patokan perbandingan. Delapan metode di atas adalah bentuk transformasi yang diuji terhadap naskah sumber yang sama.</div>
+<div class="nrs-method-note"><strong>Catatan:</strong> metode di atas merupakan bentuk penyajian yang sedang dipakai dalam kerangka eksperimen. Satu naskah dapat diuji dengan lebih dari satu metode, tetapi setiap versi harus tetap menjaga kejadian utama, karakter, motivasi, dan informasi penting dari naskah sumber.</div>
 </section>
 <section class="nrs-section">
 <div class="nrs-section-head"><p class="nrs-label">04 / EVALUASI</p><div><h2>Bagaimana hasil dibaca?</h2><p>Setiap versi alternatif dibandingkan dengan naskah sumber menggunakan sejumlah aspek pengamatan yang sama.</p></div></div>
