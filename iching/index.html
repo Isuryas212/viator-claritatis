@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0908">
+<meta name="description" content="VIATOR I-CHING: penjelajahan 64 heksagram, trigram, dan instrumen refleksi berbasis struktur klasik.">
+<link rel="canonical" href="https://isuryas212.github.io/viator-claritatis/iching/">
+<title>VIATOR I-CHING | viator claritatis</title>
+<link rel="icon" href="../viator-favicon.png">
+<link rel="stylesheet" href="../style.css?v=19">
+<style>
+:root{--bg:#0b0908;--panel-hover:#17120f;--gold:#d7b56f;--gold-border:rgba(215,181,111,.28);--text:#f0e9df;--muted:#b9ada0;--soft:#8f8478}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Georgia,serif}
+.iching-shell{width:min(1050px,calc(100% - 36px));margin:0 auto;padding:30px 0 70px}
+.iching-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--gold-border);padding:12px 0 18px;font:12px Arial,sans-serif;letter-spacing:1px}
+.iching-top a{color:var(--gold);text-decoration:none}
+.iching-hero{padding:44px 0 28px;border-bottom:1px solid var(--gold-border)}
+.iching-hero .eyebrow,.section-label{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:2px}
+.iching-hero h1{font:normal clamp(36px,7vw,62px)/1.1 Georgia,serif;margin:10px 0;color:var(--gold)}
+.iching-hero p{max-width:780px;color:var(--muted);line-height:1.85}
+.iching-section{margin-top:38px}
+.panel{padding:22px;border:1px solid var(--gold-border);border-radius:14px;background:linear-gradient(145deg,#1b1511,#100d0b)}
+.cast-button{border:1px solid var(--gold);border-radius:8px;padding:12px 16px;background:var(--gold);color:#17110a;font-weight:bold;cursor:pointer}
+.cast-button.secondary{background:transparent;color:var(--gold)}
+.manual-submit{margin-top:14px}
+.hexagram-detail[hidden],.manual-panel[hidden],.reading-result[hidden]{display:none}
+.detail-source{border-top:1px solid var(--gold-border);margin-top:20px;padding-top:15px}
+.viator-card{padding:14px;border:1px solid var(--gold-border);border-radius:10px;margin:12px 0}
+.viator-kicker{font-size:10px;letter-spacing:1px;color:var(--gold)}
+.classical-original{color:var(--gold)}
+.analysis-note{color:var(--soft);font-size:12px;line-height:1.7}
+.moving-line-note{padding:10px;border-left:2px solid var(--gold-border);margin:10px 0}
+.detail-lines{display:grid;gap:6px}
+.detail-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--gold-border);padding:7px 0;font-size:13px}
+.detail-line span{color:var(--muted)}
+.detail-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.detail-pair>div{padding:12px;border:1px solid var(--gold-border);border-radius:8px}
+.detail-close{border:1px solid var(--gold-border);background:transparent;color:var(--gold);padding:8px 10px;border-radius:7px;cursor:pointer}
+@media(max-width:600px){.iching-shell{width:calc(100% - 28px)}.panel{padding:16px}.detail-pair{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="iching.css">
+</head>
+<body>
+<main class="iching-shell">
+<nav class="iching-top"><a href="../index.html">viator claritatis</a><a href="../dual-oracle/">DUAL ORACLE ↗</a></nav>
+<header class="iching-hero">
+<p class="eyebrow">INSTRUMEN REFLEKSI · 64 HEKSAGRAM</p>
+<h1>VIATOR I-CHING</h1>
+<p>Ruang untuk menelaah struktur perubahan melalui delapan trigram dan enam puluh empat heksagram. Teks klasik dan lapisan interpretasi Viator ditampilkan terpisah agar rujukan tidak tercampur dengan pembacaan reflektif.</p>
+<p class="analysis-note">Hasil instrumen bukan ramalan, diagnosis, atau perintah bertindak. Pisahkan fakta, tafsir, dan dugaan; keputusan tetap memerlukan penilaian terhadap keadaan nyata.</p>
+</header>
+<section class="iching-section">
+<h2 class="section-label">01 · DELAPAN TRIGRAM</h2>
+<p class="section-intro">Delapan pola dasar yang tersusun dari tiga garis. Setiap trigram memiliki citra dan posisi dalam struktur heksagram.</p>
+<div id="trigram-list" class="trigram-grid"></div>
+</section>
+<section class="iching-section">
+<h2 class="section-label">02 · TELAAH 64 HEKSAGRAM</h2>
+<p class="section-intro">Cari berdasarkan nomor, nama pinyin, aksara Han, atau padanan ringkas. Pilih satu entri untuk membuka susunan garis dan rujukannya.</p>
+<label class="search-label" for="hexagram-search">Cari heksagram</label>
+<input id="hexagram-search" class="hexagram-search" type="search" placeholder="Nomor, nama, atau kata kunci…">
+<p id="hexagram-count" class="result-count">Memuat 64 heksagram…</p>
+<div id="hexagram-list" class="hexagram-grid"></div>
+<section id="hexagram-detail" class="hexagram-detail" hidden></section>
+</section>
+<section class="iching-section panel">
+<h2 class="section-label">03 · BENTUK PEMBACAAN</h2>
+<p class="cast-intro">Gunakan simulasi tiga koin atau masukkan enam nilai garis secara manual. Urutan input dimulai dari garis terbawah menuju garis teratas.</p>
+<div class="cast-actions"><button id="cast-coins" class="cast-button" type="button">Simulasikan tiga koin</button><button id="show-manual" class="cast-button secondary" type="button">Input manual</button></div>
+<section id="manual-panel" class="manual-panel" hidden>
+<h3>Input enam garis</h3>
+<p class="analysis-note">6 = Yin berubah · 7 = Yang tetap · 8 = Yin tetap · 9 = Yang berubah.</p>
+<div id="manual-lines" class="manual-lines"></div>
+<button id="manual-submit" class="cast-button manual-submit" type="button">Baca susunan garis</button>
+</section>
+<label class="context-label" for="question-context">Konteks pertanyaan (opsional)</label>
+<textarea id="question-context" class="question-context" rows="3" placeholder="Tuliskan keadaan atau pertanyaan yang ingin ditelaah…"></textarea>
+</section>
+<section id="reading-result" class="reading-result" hidden>
+<h2 class="section-label">HASIL PEMBACAAN</h2>
+<p id="result-origin" class="analysis-note"></p>
+<div id="primary-result" class="result-entry"></div>
+<p id="changing-result" class="changing-result"></p>
+<div id="changed-result" class="result-entry"></div>
+<div id="viator-analysis" class="viator-analysis"></div>
+</section>
+<footer class="iching-section analysis-note">VIATOR I-CHING · Instrumen refleksi viator claritatis · <a href="../index.html">Kembali ke beranda</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../language.js?v=20261218h"></script>
+<script src="../music.js?v=20261218h"></script>
+</body>
+</html>
