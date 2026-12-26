@@ -10,7 +10,17 @@
   <link rel="canonical" href="https://isuryas212.github.io/viator-claritatis/">
   <link rel="icon" href="viator-favicon.png">
   <link rel="stylesheet" href="style.css?v=18">
-  <style>.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:850px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.work-grid{grid-template-columns:1fr}}</style>
+  <style>
+    .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:850px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.work-grid{grid-template-columns:1fr}}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px 22px}
+    .footer-link-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:26px auto;max-width:900px;text-align:left}
+    .footer-link-group{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+    .footer-link-group h2{margin:0 0 3px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c8ad70;font-weight:600}
+    .footer-link-group a{font-size:.88rem}
+    @media(max-width:600px){.footer-link-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
+  </style>
   <meta property="og:title" content="Viator Claritatis">
   <meta property="og:description" content="Mengikuti perkembangan tanpa kehilangan diri.">
   <meta property="og:image" content="https://isuryas212.github.io/viator-claritatis/og-image.jpg">
@@ -30,13 +40,6 @@
       <a href="kan.html">KAN Gratis</a>
       <a href="ai-characters.html">Karakter AI</a>
       <a href="#dual-oracle">Instrumen</a>
-      <a href="viator/" aria-label="VIATOR — Ruang Dialog AI">VIATOR · Dialog AI</a>
-      <a href="store.html">Produk Digital</a>
-      <a href="visitor-guide.html">Panduan</a>
-      <a href="ai-transparency.html">Transparansi AI</a>
-      <a href="metode-kolaborasi-manusia-ai.html">Metode Kolaborasi</a>
-      <a href="about.html">Tentang</a>
-      <a href="contact.html">Kontak</a>
     </nav>
     <div class="language-tools" aria-label="Language options">
       <label for="site-language">Bahasa / Language</label>
@@ -84,12 +87,6 @@
           <a class="primary-link" href="#ruang-karya">Jelajahi ruang karya <span aria-hidden="true">↘</span></a>
           <a class="quiet-link" href="viator/">Coba VIATOR · Ruang Dialog AI</a>
           <a class="quiet-link" href="store.html">Lihat produk digital</a>
-          <a class="quiet-link" href="kan.html">Akses gratis KAN 2027</a>
-          <a class="quiet-link" href="arah-filosofis.html">Arah Filosofis viator claritatis</a>
-          <a class="quiet-link" href="about.html">Mengenal Viator Claritatis</a>
-          <a class="quiet-link" href="ai-transparency.html">Transparansi Kolaborasi Kreatif</a>
-          <a class="quiet-link" href="metode-kolaborasi-manusia-ai.html">Metode Kolaborasi Manusia dan AI</a>
-          <a class="quiet-link" href="visitor-guide.html">Panduan pengunjung</a>
         </div>
       </div>
       <div class="hero-aside" aria-label="Prinsip Viator Claritatis">
@@ -177,7 +174,33 @@
   <footer class="site-footer">
     <a class="footer-brand" href="./">viator claritatis</a>
     <p>Via Silentii et Claritatis</p>
-    <div class="footer-links"><a href="store.html">Produk Digital</a><a href="kan.html">KAN Gratis</a><a href="ai-transparency.html">Transparansi AI</a><a href="metode-kolaborasi-manusia-ai.html">Metode Kolaborasi</a><a href="viator/">VIATOR AI</a><a href="arah-filosofis.html">Arah Filosofis</a><a href="about.html">Tentang</a><a href="foundation.html">Buku Utama</a><a href="book.html">Novel</a><a href="eksperimen-metode-naratif.html">Eksperimen Naratif</a><a href="aphorism.html">Esai dan Ide</a><a href="contact.html">Kontak</a></div>
+    <nav class="footer-link-groups" aria-label="Navigasi pelengkap">
+      <div class="footer-link-group">
+        <h2>Karya dan Instrumen</h2>
+        <a href="book.html">Novel</a>
+        <a href="foundation.html">Buku Utama</a>
+        <a href="aphorism.html">Esai dan Ide</a>
+        <a href="eksperimen-metode-naratif.html">Eksperimen Naratif</a>
+        <a href="relations.html">Hubungan Karya</a>
+        <a href="dual-oracle/">Dual Oracle</a>
+      </div>
+      <div class="footer-link-group">
+        <h2>Ruang dan Layanan</h2>
+        <a href="store.html">Produk Digital</a>
+        <a href="kan.html">KAN Gratis</a>
+        <a href="ai-characters.html">Karakter AI</a>
+        <a href="viator/">VIATOR · Dialog AI</a>
+        <a href="visitor-guide.html">Panduan Pengunjung</a>
+      </div>
+      <div class="footer-link-group">
+        <h2>Tentang dan Tata Kelola</h2>
+        <a href="arah-filosofis.html">Arah Filosofis</a>
+        <a href="about.html">Tentang</a>
+        <a href="ai-transparency.html">Transparansi AI</a>
+        <a href="metode-kolaborasi-manusia-ai.html">Metode Kolaborasi</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+    </nav>
     <small>© 2026 Iwan Surya</small>
   </footer>
 <script src="./language.js?v=20261218i"></script>
