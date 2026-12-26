@@ -1526,3 +1526,40 @@ footer {
   .vc-home .site-footer small{font-size:12px}
   .vc-home .support-cta p{font-size:15px;line-height:1.8}
 }
+
+
+/* Shared content-page readability refinement. */
+.catalog-page .catalog-nav a{font-size:14px}
+.catalog-page .catalog-hero .catalog-kicker{font-size:11px}
+.catalog-page .catalog-hero>p:not(.catalog-kicker){font-size:15px;line-height:1.75}
+.catalog-page .catalog-chip{font-size:11px}
+.catalog-page .catalog-section-head p{font-size:14px;line-height:1.7}
+.catalog-page .catalog-card>.catalog-kicker{font-size:9px}
+.catalog-page .catalog-card>h3{font-size:clamp(15px,1.5vw,18px)}
+.catalog-page .catalog-card>p{font-size:13px;line-height:1.65}
+.catalog-page .catalog-tag{font-size:10px}
+.catalog-page .catalog-link,.catalog-page .catalog-platform-link{font-size:12px}
+.catalog-page .catalog-search{font-size:15px}
+.catalog-page .catalog-filterbar button{font-size:13px}
+.catalog-page .catalog-callout{font-size:14px;line-height:1.7}
+.catalog-page .catalog-footer{font-size:13px;line-height:1.7}
+@media(max-width:760px){
+  .catalog-page .catalog-nav a{font-size:13px}
+  .catalog-page .catalog-hero>p:not(.catalog-kicker){font-size:14px;line-height:1.7}
+  .catalog-page .catalog-section-head p{font-size:13px;line-height:1.65}
+  .catalog-page .catalog-card>.catalog-kicker{font-size:9px;letter-spacing:.45px}
+  .catalog-page .catalog-card>h3{font-size:14px;line-height:1.3}
+  .catalog-page .catalog-card>p{font-size:12px;line-height:1.55;-webkit-line-clamp:3}
+  .catalog-page .catalog-tag{font-size:9px}
+  .catalog-page .catalog-link,.catalog-page .catalog-platform-link{font-size:11px;padding:6px 8px}
+  .catalog-page .catalog-filterbar button{font-size:12px}
+  .catalog-page .catalog-callout{font-size:13px;line-height:1.65}
+}
+@media(max-width:600px){
+  .catalog-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .catalog-page .catalog-card>.catalog-kicker{font-size:9px}
+  .catalog-page .catalog-card>h3{font-size:15px}
+  .catalog-page .catalog-card>p{font-size:13px;line-height:1.6}
+  .catalog-page .catalog-link,.catalog-page .catalog-platform-link{font-size:12px}
+  .catalog-page .catalog-section-head p{font-size:14px}
+}
