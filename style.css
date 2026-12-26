@@ -1497,3 +1497,32 @@ footer {
 @media(prefers-reduced-motion:reduce){
   .vc-home .work-card::before{transition:none}
 }
+
+
+/* Homepage readability refinement — preserve the existing visual identity. */
+.vc-home .main-nav a{font-size:14px}
+.vc-home .quiet-link,.vc-home .text-link{font-size:14px}
+.vc-home .section-heading > p{font-size:15px}
+.vc-home .work-type{font-size:10.5px}
+.vc-home .work-card p{font-size:14px;line-height:1.8}
+.vc-home .instrument-copy > p:not(.eyebrow){font-size:15px}
+.vc-home .footer-link-group a{font-size:14px}
+.vc-home .footer-link-group h2{font-size:11px}
+.vc-home .footer-brand{font-size:12px}
+.vc-home .site-footer small{font-size:12px}
+.vc-home .language-tools{font-size:13px}
+.vc-home .language-tools span{font-size:12px}
+@media(max-width:600px){
+  .vc-home .main-nav a{font-size:14px}
+  .vc-home .hero-lead{font-size:16px;line-height:1.8}
+  .vc-home .quiet-link,.vc-home .text-link{font-size:14px}
+  .vc-home .work-card p{font-size:14px;line-height:1.8}
+  .vc-home .work-type{font-size:10.5px}
+  .vc-home .section-heading > p{font-size:15px}
+  .vc-home .instrument-copy > p:not(.eyebrow){font-size:15px;line-height:1.85}
+  .vc-home .language-tools span{font-size:12px}
+  .vc-home .language-tools select{font-size:12px}
+  .vc-home .footer-link-group a{font-size:14px}
+  .vc-home .site-footer small{font-size:12px}
+  .vc-home .support-cta p{font-size:15px;line-height:1.8}
+}
